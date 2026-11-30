@@ -226,7 +226,7 @@ button,
 }
 
 .top-bar-container {
-  max-width: 1300px;
+  max-width: 1360px;
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
@@ -284,12 +284,12 @@ button,
 .main-navbar-bar {
   background-color: #FFFFFF;
   width: 100%;
-  padding: 1.15rem 5%;
+  padding: 1.15rem 4%;
   border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .main-navbar-container {
-  max-width: 1300px;
+  max-width: 1360px;
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
@@ -300,10 +300,13 @@ button,
 .header-logo-container {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
+  padding-right: clamp(2rem, 3.5vw, 4rem);
+  min-width: clamp(210px, 20vw, 270px);
 }
 
 .header-logo-link {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   text-decoration: none;
 }
@@ -312,6 +315,7 @@ button,
 .brand-logo {
   height: 85px;
   width: auto;
+  max-width: 100%;
   object-fit: contain;
   transition: height 0.3s ease;
 }
@@ -337,12 +341,14 @@ button,
 .navigation-menu {
   display: flex;
   align-items: center;
+  margin-left: auto;
+  margin-right: 1.8rem;
 }
 
 .nav-links-list {
   display: flex;
   align-items: center;
-  gap: 1.8rem;
+  gap: clamp(1.15rem, 1.6vw, 1.85rem);
 }
 
 .nav-item {
@@ -612,6 +618,7 @@ button,
   display: flex;
   align-items: center;
   gap: 1.2rem;
+  flex-shrink: 0;
 }
 
 .nav-inquire-btn {
@@ -3032,9 +3039,16 @@ a.whatsapp-float {
 /* ================================================================
    MEDIA QUERIES
    ================================================================ */
-@media (max-width: 1140px) and (min-width: 769px) {
+@media (max-width: 1240px) and (min-width: 992px) {
+  .header-logo-container {
+    min-width: auto;
+    padding-right: 1.5rem;
+  }
+  .navigation-menu {
+    margin-right: 1.2rem;
+  }
   .nav-links-list {
-    gap: 1rem;
+    gap: 1.1rem;
   }
   .nav-link {
     font-size: 0.82rem;
@@ -3046,8 +3060,15 @@ a.whatsapp-float {
   .home-hero-area  { height: clamp(440px, 60vh, 560px); }
   .main-heading    { font-size: 3.25rem; }
   .section-heading { font-size: 2.4rem; }
-  .main-navbar-bar { padding: 1.05rem 5%; }
+  .main-navbar-bar { padding: 1.05rem 4%; }
   .site-logo, .brand-logo { height: 58px; }
+  .header-logo-container {
+    min-width: auto;
+    padding-right: 1rem;
+  }
+  .navigation-menu {
+    margin-right: 0.8rem;
+  }
   .nav-links-list  { gap: 0.7rem; }
   .nav-link        { font-size: 0.78rem; letter-spacing: 0.3px; }
   .header-actions  { gap: 0.6rem; }
@@ -3080,6 +3101,16 @@ a.whatsapp-float {
   .main-navbar-bar {
     position: relative;
     padding: 0.85rem 5%;
+  }
+
+  .header-logo-container {
+    min-width: auto;
+    padding-right: 0;
+  }
+
+  .navigation-menu {
+    margin-left: 0;
+    margin-right: 0;
   }
 
   .site-logo,
