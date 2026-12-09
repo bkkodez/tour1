@@ -8,23 +8,21 @@
    VARIABLE ALIASES (maps old vars → new brand palette)
    ---------------------------------------------------------------- */
 :root {
-  --primary-green:    #2D7A4D;
-  --nature-green:     #2D7A4D;
-  --nature-green-dark:#23633E;
-  --mud-dark:         #23633E;
-  --mud-darker:       #1B4E31;
-  --mud-deep:         #111111;
-  --safari-gold:      #2D7A4D;
-  --gold:             #2D7A4D;
-  --gold-hover:       #23633E;
-  --burnt-orange:     #2D7A4D;
+  --primary-green:    #174A35;
+  --mud-dark:         #123B2A;
+  --mud-darker:       #0E2D20;
+  --mud-deep:         #0A2017;
+  --safari-gold:      #C99A2E;
+  --gold:             #C99A2E;
+  --gold-hover:       #B88A26;
+  --burnt-orange:     #C99A2E;
   --ivory:            #F7F3E8;
-  --warm-beige:       #F2ECE1;
+  --warm-beige:       #EAE0CE;
   --white:            #FFFFFF;
-  --charcoal:         #111111;
-  --body-text:        #2A2A2A;
-  --body-muted:       #555555;
-  --border-light:     rgba(45, 122, 77, 0.18);
+  --charcoal:         #222222;
+  --body-text:        #333333;
+  --body-muted:       #666666;
+  --border-light:     rgba(23, 74, 53, 0.12);
 }
 
 /* ================================================================
@@ -50,13 +48,13 @@
   object-fit: cover;
   object-position: center;
   /* Enhanced brightness, clarity, and vivid natural colors */
-  filter: brightness(1.08) contrast(1.04) saturate(1.08);
+  filter: brightness(0.08) contrast(0.5) saturate(0.8);
 }
 
 .dest-hero-img[src*="gorila.jpg"],
 .dest-hero-img[src*="chimp"],
 .dest-hero-img[src*="layan.jpg"] {
-  filter: brightness(1.12) contrast(1.05) saturate(1.08);
+  filter: brightness(0.0) contrast(0.05) saturate(0.08);
 }
 
 .dest-hero-overlay {

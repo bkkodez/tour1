@@ -1,4 +1,4 @@
-﻿/* ================================================================
+/* ================================================================
    ROOTS EAST AFRICA ADVENTURE — PREMIUM SAFARI PACKAGE DETAIL SYSTEM
    Clean, Editorial Tourism Aesthetic (Minimal Cards System)
    Navigation: Editorial 3-Tab Moving Safari-Green Indicator
@@ -16,21 +16,21 @@
    1. BRAND VARIABLES & CORE STYLES
    ---------------------------------------------------------------- */
 :root {
-  --pkg-green:          #2D7A4D;
-  --pkg-green-dark:     #23633E;
-  --pkg-green-soft:     rgba(45, 122, 77, 0.08);
-  --pkg-gold:           #2D7A4D;
-  --pkg-gold-hover:     #23633E;
-  --pkg-gold-light:     rgba(45, 122, 77, 0.12);
+  --pkg-green:          #174A35;
+  --pkg-green-dark:     #0F3223;
+  --pkg-green-soft:     rgba(23, 74, 53, 0.05);
+  --pkg-gold:           #C99A2E;
+  --pkg-gold-hover:     #B88A26;
+  --pkg-gold-light:     rgba(201, 154, 46, 0.12);
   --pkg-ivory:          #FAF8F3;
   --pkg-ivory-dark:     #F3EFE6;
   --pkg-white:          #FFFFFF;
-  --pkg-charcoal:       #111111;
-  --pkg-body-text:      #2A2A2A;
-  --pkg-text-muted:     #555555;
-  --pkg-border-light:   rgba(45, 122, 77, 0.18);
-  --pkg-border-subtle:  rgba(17, 17, 17, 0.08);
-  --pkg-border-gold:    rgba(45, 122, 77, 0.35);
+  --pkg-charcoal:       #1F2622;
+  --pkg-body-text:      #333D37;
+  --pkg-text-muted:     #637068;
+  --pkg-border-light:   rgba(23, 74, 53, 0.12);
+  --pkg-border-subtle:  rgba(23, 74, 53, 0.08);
+  --pkg-border-gold:    rgba(201, 154, 46, 0.35);
   --pkg-transition:     all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
 }
 

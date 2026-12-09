@@ -44,8 +44,8 @@ document.addEventListener('DOMContentLoaded', () => {
       toggleBtn.setAttribute('aria-expanded', 'false');
 
       toggleBtn.addEventListener('click', (e) => {
-        // On mobile and touch devices (<= 768px), click-to-toggle accordion
-        if (window.innerWidth <= 768) {
+        // On mobile and tablet devices (<= 1080px), click-to-toggle accordion
+        if (window.innerWidth <= 1080) {
           e.preventDefault();
           e.stopPropagation();
 
@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Close mobile dropdowns when clicking outside
   document.addEventListener('click', (e) => {
-    if (window.innerWidth <= 768 && !e.target.closest('.nav-item-dropdown')) {
+    if (window.innerWidth <= 1080 && !e.target.closest('.nav-item-dropdown')) {
       dropdownItems.forEach(dropdown => {
         dropdown.classList.remove('is-open', 'mobile-open');
         const btn = dropdown.querySelector('.nav-dropdown-toggle');
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Close mobile dropdowns on Escape key press
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && window.innerWidth <= 768) {
+    if (e.key === 'Escape' && window.innerWidth <= 1080) {
       dropdownItems.forEach(dropdown => {
         dropdown.classList.remove('is-open', 'mobile-open');
         const btn = dropdown.querySelector('.nav-dropdown-toggle');
