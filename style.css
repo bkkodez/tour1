@@ -718,19 +718,19 @@ button,
 }
 
 /* Specific exposure balancing for shadow-heavy hero photographs */
-.hero-slide[src*="gor.jpg"] {
+.hero-slide[src*="gor.webp"] {
   filter: brightness(1.16) contrast(1.05) saturate(1.08);
 }
 
-.hero-slide[src*="murchisonfalls.jpg"] {
+.hero-slide[src*="murchisonfalls.webp"] {
   filter: brightness(1.12) contrast(1.05) saturate(1.08);
 }
 
-.hero-slide[src*="N.jpg"] {
+.hero-slide[src*="N.webp"] {
   filter: brightness(1.10) contrast(1.04) saturate(1.06);
 }
 
-.hero-slide[src*="layan.jpg"] {
+.hero-slide[src*="layan.webp"] {
   filter: brightness(1.08) contrast(1.05) saturate(1.08);
 }
 
@@ -2626,7 +2626,7 @@ section {
    ================================================================ */
 .booking-cta-area {
   background-image: linear-gradient(rgba(30,58,52,0.85), rgba(30,58,52,0.85)),
-    url('images/elephant.jpg');
+    url('images/elephant.webp');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;

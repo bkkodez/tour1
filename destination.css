@@ -51,9 +51,9 @@
   filter: brightness(0.08) contrast(0.5) saturate(0.8);
 }
 
-.dest-hero-img[src*="gorila.jpg"],
+.dest-hero-img[src*="gorila.webp"],
 .dest-hero-img[src*="chimp"],
-.dest-hero-img[src*="layan.jpg"] {
+.dest-hero-img[src*="layan.webp"] {
   filter: brightness(0.0) contrast(0.05) saturate(0.08);
 }
 

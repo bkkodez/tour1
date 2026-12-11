@@ -521,12 +521,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // Destination card images — skip if src already set
     const destImgs = document.querySelectorAll('.destination-image');
     const destSources = [
-        'images/gorilla.jpg',
-        'images/lion.jpg',
-        'images/murchisonfalls.jpg',
-        'images/pic2.jpg',
-        'images/chimp 1.jpg',
-        'images/gp.jpg'
+        'images/gorilla.webp',
+        'images/lion.webp',
+        'images/murchisonfalls.webp',
+        'images/pic2.webp',
+        'images/chimp 1.webp',
+        'images/gp.webp'
     ];
     destImgs.forEach((img, i) => {
         if (!img.src || img.src === window.location.href) {
@@ -538,10 +538,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Package card images — skip if src already set
     const packImgs = document.querySelectorAll('.package-image');
     const packSources = [
-        'images/goril.jpg',
-        'images/layan.jpg',
-        'images/murchisonfalls.jpg',
-        'images/gp.jpg'
+        'images/goril.webp',
+        'images/layan.webp',
+        'images/murchisonfalls.webp',
+        'images/gp.webp'
     ];
     packImgs.forEach((img, i) => {
         if (!img.src || img.src === window.location.href) {
@@ -553,12 +553,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // Gallery images
     const galImgs = document.querySelectorAll('.gallery-image');
     const galSources = [
-        'images/xi.jpg',
-        'images/X.jpg',
-        'images/i.jpg',
-        'images/P.jpg',
-        'images/N.jpg',
-        'images/A3.jpg'
+        'images/xi.webp',
+        'images/X.webp',
+        'images/i.webp',
+        'images/P.webp',
+        'images/N.webp',
+        'images/A3.webp'
     ];
     galImgs.forEach((img, i) => {
         if (galSources[i]) { img.src = galSources[i]; img.loading = 'lazy'; }
