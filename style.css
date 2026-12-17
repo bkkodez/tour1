@@ -82,7 +82,7 @@ body {
   overflow-x: hidden;
   max-width: 100%;
   font-size: 16px;
-  padding-top: 132px;
+  padding-top: 164px;
 }
 
 img, video, picture {
@@ -290,8 +290,13 @@ button,
 .main-navbar-bar {
   background-color: #FFFFE0;
   width: 100%;
-  padding: 1.15rem 4%;
+  padding: 0.78rem 4%;
   border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  transition: padding 0.3s ease;
+}
+
+.site-header.scrolled .main-navbar-bar {
+  padding: 0.62rem 4%;
 }
 
 .main-navbar-container {
@@ -307,8 +312,8 @@ button,
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  padding-right: clamp(2rem, 3.5vw, 4rem);
-  min-width: clamp(210px, 20vw, 270px);
+  padding-right: clamp(1.25rem, 2.5vw, 3rem);
+  min-width: auto;
 }
 
 .header-logo-link {
@@ -319,7 +324,7 @@ button,
 
 .site-logo,
 .brand-logo {
-  height: 85px;
+  height: clamp(88px, 7.4vw, 100px);
   width: auto;
   max-width: 100%;
   object-fit: contain;
@@ -328,7 +333,7 @@ button,
 
 .site-header.scrolled .site-logo,
 .site-header.scrolled .brand-logo {
-  height: 100px;
+  height: clamp(76px, 6.3vw, 85px);
 }
 
 .logo-text {
@@ -2755,44 +2760,32 @@ section {
 .site-footer {
   background-color: #228B22;
   color: var(--white);
-  padding: 5rem 5% 2.5rem;
+  padding: 3.75rem 5% 2.5rem;
 }
 
 .footer-brand-header {
   text-align: center;
-  padding-bottom: 2rem;
-  margin-bottom: 2.5rem;
-  border-bottom: 1px solid rgba(255,255,255,0.12);
+  padding: 0 0 1.75rem;
+  margin-bottom: 2.25rem;
+  border-bottom: 1px solid rgba(255,255,255,0.16);
   width: 100%;
-}
-
-.footer-logo-link {
-  display: inline-block;
-  margin-bottom: 0.5rem;
-}
-
-.footer-logo {
-  height: 60px;
-  width: auto;
-  object-fit: contain;
-  margin: 0 auto 0.5rem;
-  display: block;
-  transition: var(--transition);
 }
 
 .footer-company-name {
   font-family: 'Playfair Display', serif;
-  font-size: 1.5rem;
+  font-size: clamp(1.45rem, 2.2vw, 1.8rem);
   font-weight: 700;
-  color: #000;
-  margin-bottom: 0.5rem;
+  color: #000000;
+  margin: 0 0 0.6rem;
   letter-spacing: 0.5px;
 }
 
 .footer-company-info {
-  font-size: 0.93rem;
-  color:rgba(255,255,255,0.72);
+  font-size: 0.94rem;
+  color: rgba(255,255,255,0.88);
   line-height: 1.7;
+  margin: 0 auto;
+  max-width: 720px;
 }
 
 .footer-company-info a {
@@ -3163,19 +3156,6 @@ section {
   display: none;
 }
 
-/* Footer logo */
-.footer-logo {
-  height: 70px;
-  width: auto;
-  object-fit: contain;
-  margin-bottom: 0.6rem;
-  background-color: #FFFFE0;
-  padding: 6px 14px;
-  border-radius: 10px;
-  box-sizing: content-box;
-  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
-}
-
 /* ================================================================
    WHATSAPP FLOATING BUTTON (PILL SHAPE — "CHAT WITH US")
    ================================================================ */
@@ -3321,14 +3301,18 @@ a.whatsapp-float {
 }
 
 @media (max-width: 991px) {
+  body             { padding-top: 128px; }
   .home-hero-area  { height: clamp(440px, 60vh, 560px); }
   .main-heading    { font-size: 3.25rem; }
   .section-heading { font-size: 2.4rem; }
-  .main-navbar-bar { padding: 1.05rem 4%; }
-  .site-logo, .brand-logo { height: 58px; }
+  .main-navbar-bar { padding: 0.8rem 4%; }
+  .site-header.scrolled .main-navbar-bar { padding: 0.65rem 4%; }
+  .site-logo, .brand-logo { height: 65px; }
+  .site-header.scrolled .site-logo,
+  .site-header.scrolled .brand-logo { height: 58px; }
   .header-logo-container {
     min-width: auto;
-    padding-right: 1rem;
+    padding-right: 0.85rem;
   }
   .navigation-menu {
     margin-right: 0.8rem;
@@ -3343,7 +3327,7 @@ a.whatsapp-float {
 
 @media (max-width: 768px) {
   body {
-    padding-top: 115px;
+    padding-top: 112px;
   }
 
   .home-hero-area {
@@ -3366,7 +3350,11 @@ a.whatsapp-float {
 
   .main-navbar-bar {
     position: relative;
-    padding: 0.85rem 5%;
+    padding: 0.72rem 5%;
+  }
+
+  .site-header.scrolled .main-navbar-bar {
+    padding: 0.6rem 5%;
   }
 
   .header-logo-container {
@@ -3381,7 +3369,13 @@ a.whatsapp-float {
 
   .site-logo,
   .brand-logo {
-    height: 52px;
+    height: 55px;
+    max-width: 175px;
+  }
+
+  .site-header.scrolled .site-logo,
+  .site-header.scrolled .brand-logo {
+    height: 50px;
   }
 
   .main-navbar-container {
@@ -3604,13 +3598,21 @@ a.whatsapp-float {
 
   .hero-logo-watermark { width: 60px; top: 15px; right: 15px; }
   .about-logo          { height: 65px; }
-  .footer-logo         { height: 55px; }
   .cta-logo-watermark  { width: 200px; }
+
+  .site-footer {
+    padding: 3rem 5% 2rem;
+  }
+
+  .footer-brand-header {
+    padding-bottom: 1.4rem;
+    margin-bottom: 1.85rem;
+  }
 }
 
 @media (max-width: 576px) {
   body {
-    padding-top: 115px;
+    padding-top: 132px;
   }
 
   .home-hero-area {
@@ -3698,7 +3700,15 @@ a.whatsapp-float {
   .logo-text { font-size: 1.1rem; }
   .about-tagline { font-size: 1rem; }
 
-  .site-logo, .brand-logo { height: 44px; }
+  .site-logo, .brand-logo {
+    height: clamp(48px, 11vw, 55px);
+    max-width: 165px;
+  }
+
+  .site-header.scrolled .site-logo,
+  .site-header.scrolled .brand-logo {
+    height: clamp(46px, 10vw, 50px);
+  }
 
   .footer-company-info {
     word-break: break-word;
@@ -3727,8 +3737,13 @@ a.whatsapp-float {
   }
 
   .site-logo, .brand-logo {
-    height: 40px;
-    max-width: 135px;
+    height: 48px;
+    max-width: 150px;
+  }
+
+  .site-header.scrolled .site-logo,
+  .site-header.scrolled .brand-logo {
+    height: 46px;
   }
 
   .top-contact-info {
@@ -3766,7 +3781,7 @@ a.whatsapp-float {
 
 @media (max-width: 360px) {
   body {
-    padding-top: 105px;
+    padding-top: 144px;
   }
 
   .top-bar-container {
@@ -3787,8 +3802,13 @@ a.whatsapp-float {
   }
 
   .site-logo, .brand-logo {
-    height: 35px;
-    max-width: 110px;
+    height: 46px;
+    max-width: 135px;
+  }
+
+  .site-header.scrolled .site-logo,
+  .site-header.scrolled .brand-logo {
+    height: 44px;
   }
 
   .nav-inquire-btn {

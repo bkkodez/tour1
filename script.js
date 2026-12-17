@@ -433,9 +433,27 @@ document.addEventListener('DOMContentLoaded', () => {
         let isPaused = false;
         const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+        const hydrateSlide = (slide) => {
+            if (!slide) return;
+            const dSrcset = slide.getAttribute('data-srcset');
+            const dSrc = slide.getAttribute('data-src');
+            if (dSrcset) {
+                slide.setAttribute('srcset', dSrcset);
+                slide.removeAttribute('data-srcset');
+            }
+            if (dSrc) {
+                slide.setAttribute('src', dSrc);
+                slide.removeAttribute('data-src');
+            }
+        };
+
         const showSlide = (index) => {
+            hydrateSlide(heroSlides[index]);
             heroSlides.forEach(slide => slide.classList.remove('active'));
             heroSlides[index].classList.add('active');
+            // Preload only the upcoming slide so hidden slides load on demand
+            const upcoming = heroSlides[(index + 1) % heroSlides.length];
+            hydrateSlide(upcoming);
         };
 
         const nextSlide = () => {
@@ -447,6 +465,13 @@ document.addEventListener('DOMContentLoaded', () => {
             currentSlideIndex = (currentSlideIndex - 1 + heroSlides.length) % heroSlides.length;
             showSlide(currentSlideIndex);
         };
+
+        // Warm up only slide 2 after initial page load completes
+        if (heroSlides.length > 1) {
+            window.addEventListener('load', () => {
+                setTimeout(() => hydrateSlide(heroSlides[1]), 1200);
+            }, { once: true });
+        }
 
         // Controls
         if (nextBtn) nextBtn.addEventListener('click', () => {
@@ -550,7 +575,7 @@ document.addEventListener('DOMContentLoaded', () => {
         img.loading = 'lazy';
     });
 
-    // Gallery images
+    // Gallery images — skip if src already set in HTML (native lazy loading)
     const galImgs = document.querySelectorAll('.gallery-image');
     const galSources = [
         'images/xi.webp',
@@ -561,7 +586,15 @@ document.addEventListener('DOMContentLoaded', () => {
         'images/A3.webp'
     ];
     galImgs.forEach((img, i) => {
-        if (galSources[i]) { img.src = galSources[i]; img.loading = 'lazy'; }
+        if (!img.getAttribute('src') && galSources[i]) {
+            img.src = galSources[i];
+        }
+        if (!img.hasAttribute('loading')) {
+            img.loading = 'lazy';
+        }
+        if (!img.hasAttribute('decoding')) {
+            img.decoding = 'async';
+        }
     });
 
     // ==========================================

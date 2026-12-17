@@ -1,0 +1,22 @@
+# Static Caching Headers (Cloudflare Pages / Netlify)
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/images/responsive/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/imagi/responsive/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/images/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/imagi/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/*.css
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/*.js
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400

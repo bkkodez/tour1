@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="destination.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preload" as="image" href="images/responsive/layan-1440w.webp" imagesrcset="images/responsive/layan-480w.webp 480w, images/responsive/layan-960w.webp 960w, images/responsive/layan-1440w.webp 1440w, images/responsive/layan-1920w.webp 1920w" imagesizes="100vw" fetchpriority="high">
 </head>
 <body>
 
@@ -38,7 +39,7 @@
         <!-- Logo Container -->
         <div id="logo-container" class="header-logo-container">
           <a href="index.html" class="header-logo-link">
-            <img src="imagi/logo123.png" alt="Roots East Africa Adventure Logo" class="site-logo brand-logo" id="site-logo" loading="eager">
+            <img src="imagi/logo123.png" alt="Roots East Africa Adventure Logo" class="site-logo brand-logo" id="site-logo" loading="eager" width="1920" height="946" decoding="async">
           </a>
         </div>
 
@@ -116,7 +117,7 @@
 
   <!-- 1. HERO -->
   <section class="dest-hero">
-    <img src="images/layan.webp" alt="Queen Elizabeth National Park lions" class="dest-hero-img" loading="eager">
+    <img src="images/layan.webp" alt="Queen Elizabeth National Park lions" class="dest-hero-img" loading="eager" width="4608" height="3456" srcset="images/responsive/layan-480w.webp 480w, images/responsive/layan-960w.webp 960w, images/responsive/layan-1440w.webp 1440w, images/responsive/layan-1920w.webp 1920w" sizes="100vw" fetchpriority="high" decoding="sync">
     <div class="dest-hero-overlay"></div>
     <div class="dest-hero-content">
       <nav class="dest-breadcrumb" aria-label="Breadcrumb">
@@ -150,13 +151,13 @@
         <div class="dest-image-showcase">
           <div class="showcase-grid-2">
             <div class="showcase-card">
-              <img src="images/layan.webp" alt="Tree-climbing lion in Ishasha fig tree" loading="lazy">
+              <img src="images/layan.webp" alt="Tree-climbing lion in Ishasha fig tree" loading="lazy" width="4608" height="3456" srcset="images/responsive/layan-480w.webp 480w, images/responsive/layan-960w.webp 960w, images/responsive/layan-1440w.webp 1440w, images/responsive/layan-1920w.webp 1920w" sizes="(max-width: 576px) 92vw, (max-width: 991px) 46vw, 520px" decoding="async">
               <div class="showcase-caption">
                 <strong>Tree-Climbing Lions of Ishasha</strong> — World-famous predators lounging high in the branches
               </div>
             </div>
             <div class="showcase-card">
-              <img src="images/elephant.webp" alt="African elephant herd in Queen Elizabeth NP" loading="lazy">
+              <img src="images/elephant.webp" alt="African elephant herd in Queen Elizabeth NP" loading="lazy" width="400" height="602" decoding="async">
               <div class="showcase-caption">
                 <strong>Savanna Giants</strong> — Massive herds roaming the Kasenyi plains &amp; Kazinga banks
               </div>
@@ -356,17 +357,17 @@
     <div class="dest-section-title"><h2>Related Destinations</h2><p>Explore more of Uganda's wild wonders</p></div>
     <div class="related-grid">
       <a href="bwindi.html" class="related-card">
-        <img src="images/gorila.webp" alt="Bwindi" loading="lazy">
+        <img src="images/gorila.webp" alt="Bwindi" loading="lazy" width="5532" height="4425" srcset="images/responsive/gorila-480w.webp 480w, images/responsive/gorila-960w.webp 960w, images/responsive/gorila-1440w.webp 1440w, images/responsive/gorila-1920w.webp 1920w" sizes="(max-width: 576px) 92vw, (max-width: 991px) 46vw, 520px" decoding="async">
         <div class="related-card-overlay"></div>
         <div class="related-card-body"><h4>Bwindi Impenetrable Forest</h4><p>Home to half the world's mountain gorillas</p><span class="related-card-link">Explore <i class="fa-solid fa-arrow-right"></i></span></div>
       </a>
       <a href="kibale.html" class="related-card">
-        <img src="images/chimp 1.webp" alt="Kibale" loading="lazy">
+        <img src="images/chimp 1.webp" alt="Kibale" loading="lazy" width="4096" height="4096" srcset="images/responsive/chimp_1-480w.webp 480w, images/responsive/chimp_1-960w.webp 960w, images/responsive/chimp_1-1440w.webp 1440w, images/responsive/chimp_1-1920w.webp 1920w" sizes="(max-width: 576px) 92vw, (max-width: 991px) 46vw, 520px" decoding="async">
         <div class="related-card-overlay"></div>
         <div class="related-card-body"><h4>Kibale National Park</h4><p>The chimpanzee capital of the world</p><span class="related-card-link">Explore <i class="fa-solid fa-arrow-right"></i></span></div>
       </a>
       <a href="murchison-falls.html" class="related-card">
-        <img src="images/waterfall.webp" alt="Murchison Falls" loading="lazy">
+        <img src="images/waterfall.webp" alt="Murchison Falls" loading="lazy" width="736" height="1104" srcset="images/responsive/waterfall-480w.webp 480w, images/waterfall.webp 736w" sizes="(max-width: 576px) 92vw, (max-width: 991px) 46vw, 520px" decoding="async">
         <div class="related-card-overlay"></div>
         <div class="related-card-body"><h4>Murchison Falls</h4><p>Africa's most powerful waterfall</p><span class="related-card-link">Explore <i class="fa-solid fa-arrow-right"></i></span></div>
       </a>
@@ -376,10 +377,7 @@
   <!-- 12. FOOTER -->
   <footer id="main-footer" class="site-footer">
     <div class="footer-brand-header">
-      <a href="index.html" class="footer-logo-link">
-        <img src="imagi/logo123.png" alt="Roots East Africa Adventure Logo" class="footer-logo" loading="lazy">
-      </a>
-      <h3 class="footer-company-name">Roots East Africa Adventure</h3>
+      <h3 class="footer-company-name">Roots East Africa Adventures</h3>
       <p class="footer-company-info">Kampala, Uganda &nbsp;|&nbsp; Email: <a href="mailto:info@rootseastafricaadventures.com">info@rootseastafricaadventures.com</a> &nbsp;|&nbsp; Phone: +256 755899925</p>
     </div>
     <div class="footer-content-wrapper">
