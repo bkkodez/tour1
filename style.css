@@ -13,42 +13,42 @@
    CSS CUSTOM PROPERTIES — NEW SAFARI PALETTE
    ================================================================ */
 :root {
-  /* Core Brand — New Safari Palette */
-  --primary-green:    #2E7D32;
-  --safari-olive:     #174A35;
-  --safari-gold:      #C99A2E;
-  --gold:             #C99A2E;
-  --gold-hover:       #B88A26;
-  --burnt-orange:     #C99A2E;
-  --btn-hover:        #B88A26;
+  /* Core Brand — Official Palette: Green (#228B22), Black (#000000), White (#FFFFFF) */
+  --primary-green:    #228B22;
+  --safari-olive:     #228B22;
+  --safari-gold:      #228B22;
+  --gold:             #228B22;
+  --gold-hover:       #000000;
+  --burnt-orange:     #228B22;
+  --btn-hover:        #000000;
 
   /* Backgrounds */
-  --ivory:            #F7F3E8;
-  --warm-beige:       #EAE0CE;
+  --ivory:            #FFFFFF;
+  --warm-beige:       rgba(0, 0, 0, 0.03);
   --white:            #FFFFFF;
-  --warm-taupe:       #CBB89A;
+  --warm-taupe:       rgba(0, 0, 0, 0.18);
 
   /* Text */
-  --charcoal:         #252525;
-  --body-text:        #252525;
+  --charcoal:         #000000;
+  --body-text:        #000000;
   --light-text:       rgba(255,255,255,0.92);
 
   /* Footer */
-  --footer-dark:      #174A35;
+  --footer-dark:      #228B22;
 
   /* Legacy aliases (keeps destination.css and other CSS vars synchronized) */
-  --mud-main:         #174A35;
-  --mud-dark:         #123B2A;
-  --mud-darker:       #0E2D20;
-  --mud-deep:         #0A2017;
-  --earth-light:      #F7F3E8;
-  --primary-green-old:#174A35;
+  --mud-main:         #228B22;
+  --mud-dark:         #000000;
+  --mud-darker:       #000000;
+  --mud-deep:         #000000;
+  --earth-light:      #FFFFFF;
+  --primary-green-old:#228B22;
 
   /* Shadows */
-  --shadow-soft:   0 8px 32px rgba(23,74,53,0.06);
-  --shadow-card:   0 15px 35px rgba(23,74,53,0.06);
-  --shadow-hover:  0 22px 45px rgba(23,74,53,0.10);
-  --shadow-hero:   0 4px 30px rgba(0,0,0,0.25);
+  --shadow-soft:   0 8px 32px rgba(0, 0, 0, 0.06);
+  --shadow-card:   0 15px 35px rgba(0, 0, 0, 0.08);
+  --shadow-hover:  0 22px 45px rgba(0, 0, 0, 0.12);
+  --shadow-hero:   0 4px 30px rgba(0, 0, 0, 0.25);
 
   /* Radius */
   --radius-card: 20px;
@@ -134,60 +134,60 @@ button,
   text-decoration: none;
 }
 
-/* Primary — Safari Gold background, Deep Safari Green text */
+/* Primary — Brand Green background, Crisp White text */
 .btn-primary,
 .hero-button.btn-primary,
 .package-button.btn-primary,
 #book-now-btn {
-  background-color: var(--safari-gold);
-  color: var(--primary-green);
-  box-shadow: 0 4px 16px rgba(201,154,46,0.3);
+  background-color: #228B22;
+  color: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(34, 139, 34, 0.28);
 }
 
 .btn-primary:hover,
 .hero-button.btn-primary:hover,
 .package-button.btn-primary:hover,
 #book-now-btn:hover {
-  background-color: var(--btn-hover);
-  color: var(--primary-green);
-  box-shadow: 0 6px 20px rgba(201,154,46,0.4);
+  background-color: #000000;
+  color: #FFFFFF;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
   transform: translateY(-2px);
 }
 
-/* Secondary — Deep Safari Green background, White text */
+/* Secondary — Brand Green background, White text */
 .btn-secondary,
 .hero-button.btn-secondary,
 #explore-tours-btn {
-  background-color: var(--primary-green);
-  color: var(--white);
-  border: 2px solid var(--primary-green);
+  background-color: #228B22;
+  color: #FFFFFF;
+  border: 2px solid #228B22;
 }
 
 .btn-secondary:hover,
 .hero-button.btn-secondary:hover,
 #explore-tours-btn:hover {
-  background-color: var(--safari-gold);
-  color: var(--primary-green);
-  border-color: var(--safari-gold);
-  box-shadow: 0 4px 16px rgba(201,154,46,0.3);
+  background-color: #000000;
+  color: #FFFFFF;
+  border-color: #000000;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
   transform: translateY(-2px);
 }
 
-/* Outline — Deep Safari Green border & text */
+/* Outline — Brand Green border & text */
 .btn-outline,
 .destination-button {
   background-color: transparent;
-  color: var(--primary-green);
-  border: 2px solid var(--primary-green);
+  color: #228B22;
+  border: 2px solid #228B22;
   border-radius: var(--radius-btn);
 }
 
 .btn-outline:hover,
 .destination-button:hover {
-  background-color: var(--safari-gold);
-  border-color: var(--safari-gold);
-  color: var(--primary-green);
-  box-shadow: 0 4px 16px rgba(201,154,46,0.3);
+  background-color: #228B22;
+  border-color: #228B22;
+  color: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(34, 139, 34, 0.28);
   transform: translateY(-2px);
 }
 
@@ -288,10 +288,10 @@ button,
 
 /* --- Main Navigation Bar (Solid White) --- */
 .main-navbar-bar {
-  background-color: #FFFFE0;
+  background-color: #FFFFFF;
   width: 100%;
   padding: 0.78rem 4%;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   transition: padding 0.3s ease;
 }
 
@@ -401,7 +401,7 @@ button,
   }
 
   .nav-item:hover {
-    background-color: var(--primary-green, #2E7D32);
+    background-color: #228B22;
   }
 
   .nav-item:hover > .nav-link,
@@ -410,7 +410,7 @@ button,
   }
 
   .nav-link:focus-visible {
-    outline: 2px solid var(--primary-green, #2E7D32);
+    outline: 2px solid #228B22;
     outline-offset: 2px;
   }
 }
@@ -434,7 +434,7 @@ button,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--primary-green, #1E3A34);
+  color: #000000;
   line-height: 1;
   transition: color 0.2s ease;
   vertical-align: middle;
@@ -444,11 +444,11 @@ button,
 .nav-dropdown-toggle:hover,
 .nav-item-dropdown.is-open .nav-dropdown-toggle,
 .nav-item-dropdown.mobile-open .nav-dropdown-toggle {
-  color: var(--gold, #C89B3C);
+  color: #228B22;
 }
 
 .nav-dropdown-toggle:focus-visible {
-  outline: 2px solid var(--gold, #C89B3C);
+  outline: 2px solid #228B22;
   outline-offset: 2px;
   border-radius: 3px;
 }
@@ -469,8 +469,8 @@ button,
   transform: translateX(-50%) translateY(12px);
   background: #FFFFFF;
   border-radius: var(--radius-card, 12px);
-  box-shadow: 0 14px 40px rgba(14, 28, 21, 0.16), 0 2px 8px rgba(0, 0, 0, 0.04);
-  border: 1px solid rgba(200, 155, 60, 0.22);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.16), 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(34, 139, 34, 0.25);
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1), transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.32s ease;
@@ -544,14 +544,14 @@ button,
 .dropdown-country-heading {
   padding-bottom: 0.45rem;
   margin-bottom: 0.8rem;
-  border-bottom: 2px solid var(--gold, #C89B3C);
+  border-bottom: 2px solid #228B22;
 }
 
 .dropdown-country-heading .country-title {
   font-family: 'Playfair Display', serif;
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--primary-green, #1E3A34);
+  color: #228B22;
   letter-spacing: 1.2px;
   text-transform: uppercase;
 }
@@ -569,7 +569,7 @@ button,
   font-family: 'Outfit', sans-serif;
   font-size: 0.88rem;
   font-weight: 500;
-  color: var(--charcoal, #202020);
+  color: #000000;
   text-decoration: none;
   line-height: 1.35;
   display: block;
@@ -579,8 +579,8 @@ button,
 }
 
 .dropdown-package-link:hover {
-  background: var(--ivory, #F9F7F2);
-  color: var(--burnt-orange, #C46A2D);
+  background: rgba(34, 139, 34, 0.08);
+  color: #228B22;
   padding-left: 0.85rem;
 }
 
@@ -588,7 +588,7 @@ button,
 .safaris-dropdown-footer {
   margin-top: 1rem;
   padding-top: 0.85rem;
-  border-top: 1px solid rgba(200, 155, 60, 0.22);
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
   text-align: center;
 }
 
@@ -598,7 +598,7 @@ button,
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: var(--primary-green, #1E3A34);
+  color: #228B22;
   text-decoration: none;
   display: inline-block;
   padding: 0.45rem 1.25rem;
@@ -607,10 +607,10 @@ button,
 }
 
 .dropdown-view-more-link:hover {
-  background: var(--ivory, #F9F7F2);
-  color: var(--burnt-orange, #C46A2D);
+  background: #228B22;
+  color: #FFFFFF;
   padding-left: 1.5rem;
-  padding-right: 1rem;
+  padding-right: 1.5rem;
 }
 
 /* Destinations Dropdown */
@@ -641,8 +641,8 @@ button,
 }
 
 .dropdown-simple-link:hover {
-  background: var(--ivory, #F9F7F2);
-  color: #000000s;
+  background: rgba(34, 139, 34, 0.08);
+  color: #228B22;
   padding-left: 1.1rem;
 }
 
@@ -657,9 +657,9 @@ button,
 .nav-inquire-btn {
   display: inline-block;
   padding: 0.55rem 1.4rem;
-  border: none;
+  border: 2px solid #228B22;
   background-color: #228B22;
-  color: #000000;
+  color: #FFFFFF;
   font-family: 'Outfit', sans-serif;
   font-weight: 700;
   font-size: 0.85rem;
@@ -673,9 +673,9 @@ button,
 
 .nav-inquire-btn:hover {
   background-color: #000000;
-  border-color: #228B22;
+  border-color: #000000;
   color: #FFFFFF;
-  box-shadow: 0 4px 14px rgba(201, 154, 46, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
   transform: translateY(-2px);
 }
 
@@ -762,7 +762,7 @@ button,
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(14, 45, 32, 0.48);
+  background: rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.25);
@@ -826,8 +826,8 @@ button,
 #slider-prev:hover,
 #slider-next:hover {
   background: #228B22;
-  color: #000000;
-  border-color: var(--safari-gold, #C99A2E);
+  color: #FFFFFF;
+  border-color: #FFFFFF;
   opacity: 1;
   transform: translateY(-50%) scale(1.08);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
@@ -860,7 +860,7 @@ button,
   #slider-next {
     width: 40px;
     height: 40px;
-    background: rgba(14, 45, 32, 0.58);
+    background: rgba(0, 0, 0, 0.62);
     opacity: 0.85;
     visibility: visible;
     pointer-events: auto;
@@ -899,7 +899,7 @@ button,
 }
 
 .hero-gold-text {
-  color: var(--safari-gold, #C99A2E);
+  color: #FFFFFF;
   display: inline-block;
 }
 
@@ -961,7 +961,7 @@ button,
   width: 0;
   margin-left: 1px;
   overflow: visible;
-  color: var(--safari-gold, #C99A2E);
+  color: #228B22;
   animation: heroCursorBlink 0.75s ease-in-out infinite;
   user-select: none;
   vertical-align: baseline;
@@ -1005,8 +1005,8 @@ button,
 .hero-intro-section {
   background-color: #FFFFFF;
   position: relative;
-  border-top: 1px solid rgba(203, 184, 154, 0.45);
-  border-bottom: 1px solid rgba(203, 184, 154, 0.45);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   padding: 5.5rem 5% 6rem;
   overflow-x: clip;
 }
@@ -1049,7 +1049,7 @@ button,
   display: inline-block;
   width: 28px;
   height: 1.5px;
-  background-color: var(--primary-green, #2E7D32);
+  background-color: #228B22;
   flex-shrink: 0;
 }
 
@@ -1074,7 +1074,7 @@ button,
   display: block;
   width: 56px;
   height: 2px;
-  background: linear-gradient(90deg, var(--primary-green, #2E7D32), var(--warm-taupe, #CBB89A));
+  background: linear-gradient(90deg, #228B22, #000000);
   margin-bottom: 1.7rem;
 }
 
@@ -1082,7 +1082,7 @@ button,
   font-family: 'Outfit', sans-serif;
   font-size: 1.06rem;
   font-weight: 400;
-  color: var(--charcoal, #252525);
+  color: #000000;
   line-height: 1.82;
   margin: 0 0 2.35rem;
   max-width: 50ch;
@@ -1099,7 +1099,7 @@ button,
   justify-content: center;
   gap: 0.85rem;
   background-color: #228B22;
-  color: var(--white, #FFFFFF);
+  color: #FFFFFF;
   font-family: 'Outfit', sans-serif;
   font-size: 0.84rem;
   font-weight: 600;
@@ -1107,7 +1107,7 @@ button,
   text-transform: uppercase;
   padding: 1.05rem 2.1rem;
   border-radius: 2px;
-  border: 1px solid var(--safari-olive, #174A35);
+  border: 1px solid #228B22;
   text-decoration: none;
   transition: background-color 0.28s ease, border-color 0.28s ease, color 0.28s ease;
 }
@@ -1120,7 +1120,7 @@ button,
 .hero-intro-btn:hover {
   background-color: #000000;
   border-color: #000000;
-  color: var(--white, #FFFFFF);
+  color: #FFFFFF;
 }
 
 .hero-intro-btn:hover i {
@@ -1128,7 +1128,7 @@ button,
 }
 
 .hero-intro-btn:focus-visible {
-  outline: 2px solid var(--primary-green, #2E7D32);
+  outline: 2px solid #228B22;
   outline-offset: 3px;
 }
 
@@ -1143,7 +1143,7 @@ button,
   padding: 1.25rem 1.25rem 3.5rem 3.5rem;
 }
 
-/* Subtle sand architectural backing block */
+/* Subtle architectural backing block */
 .intro-photo-composition::before {
   content: '';
   position: absolute;
@@ -1151,7 +1151,7 @@ button,
   right: 0;
   width: 58%;
   height: 62%;
-  background-color: var(--warm-beige, #EAE0CE);
+  background-color: rgba(34, 139, 34, 0.12);
   border-radius: 2px;
   z-index: 0;
   pointer-events: none;
@@ -1165,7 +1165,7 @@ button,
   aspect-ratio: 10 / 11;
   overflow: hidden;
   border-radius: 2px;
-  background-color: var(--warm-beige, #EAE0CE);
+  background-color: #000000;
 }
 
 .intro-img-primary {
@@ -1187,9 +1187,9 @@ button,
   aspect-ratio: 8 / 9;
   overflow: hidden;
   border-radius: 2px;
-  border: 7px solid var(--ivory, #F7F3E8);
-  background-color: var(--warm-beige, #EAE0CE);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+  border: 7px solid #FFFFFF;
+  background-color: #000000;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
 }
 
 .intro-img-secondary {
@@ -1213,7 +1213,7 @@ button,
 .intro-caption-line {
   width: 26px;
   height: 1px;
-  background-color: var(--warm-taupe, #CBB89A);
+  background-color: #228B22;
   flex-shrink: 0;
 }
 
@@ -1223,7 +1223,7 @@ button,
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--charcoal, #252525);
+  color: #000000;
   white-space: nowrap;
 }
 
@@ -1380,7 +1380,7 @@ section {
   position: absolute;
   width: 60px;
   height: 3px;
-  background: linear-gradient(90deg, var(--gold), var(--burnt-orange));
+  background: #228B22;
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
@@ -1422,9 +1422,9 @@ section {
   color: var(--body-text);
 }
 
-/* Destination card — Full-background image with dark safari-green gradient overlay */
+/* Destination card — Full-background image with dark gradient overlay */
 .destination-card {
-  background: #0A1E14;
+  background: #000000;
   border-radius: var(--radius-card);
   overflow: hidden;
   box-shadow: var(--shadow-card);
@@ -1453,7 +1453,7 @@ section {
   border-radius: var(--radius-card);
 }
 
-/* Subtle dark safari-green gradient overlay */
+/* Subtle dark gradient overlay */
 .destination-image-container::after {
   content: '';
   position: absolute;
@@ -1461,8 +1461,8 @@ section {
   background: linear-gradient(
     to bottom,
     transparent 25%,
-    rgba(23, 74, 53, 0.15) 45%,
-    rgba(10, 30, 20, 0.90) 100%
+    rgba(0, 0, 0, 0.25) 45%,
+    rgba(0, 0, 0, 0.90) 100%
   );
   pointer-events: none;
   z-index: 2;
@@ -1480,7 +1480,7 @@ section {
 @media (hover: hover) and (pointer: fine) {
   .destination-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 18px 40px rgba(10, 28, 18, 0.22);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
   }
 
   .destination-card:hover .destination-image {
@@ -1501,13 +1501,13 @@ section {
 }
 
 .country-card {
-  background: #0A1E14;
+  background: #000000;
   border-radius: var(--radius-card, 16px);
   overflow: hidden;
   box-shadow: var(--shadow-sm, 0 4px 20px rgba(0,0,0,0.06));
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.12);
   position: relative;
   min-height: 480px;
   transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s cubic-bezier(0.25, 1, 0.5, 1);
@@ -1538,8 +1538,8 @@ section {
   background: linear-gradient(
     to bottom,
     transparent 25%,
-    rgba(23, 74, 53, 0.15) 45%,
-    rgba(10, 30, 20, 0.90) 100%
+    rgba(0, 0, 0, 0.25) 45%,
+    rgba(0, 0, 0, 0.90) 100%
   );
   pointer-events: none;
   z-index: 2;
@@ -1557,7 +1557,7 @@ section {
 @media (hover: hover) and (pointer: fine) {
   .country-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 18px 40px rgba(10, 28, 18, 0.24);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
   }
 
   .country-card:hover .country-card-img {
@@ -1603,11 +1603,11 @@ section {
 
 .country-card-tagline {
   font-size: 1.1rem;
-  color: var(--safari-gold, #C99A2E);
+  color: rgba(255, 255, 255, 0.92);
   font-weight: 600;
   margin-bottom: 1.8rem;
   letter-spacing: 0.5px;
-  text-shadow: 0 1px 6px rgba(0,0,0,0.6);
+  text-shadow: 0 1px 6px rgba(0,0,0,0.65);
 }
 
 .country-card-btn {
@@ -1616,9 +1616,9 @@ section {
   justify-content: center;
   gap: 0.6rem;
   padding: 0.75rem 2.2rem;
-  background: var(--safari-gold, #C99A2E);
-  color: var(--primary-green, #174A35);
-  border: 2px solid var(--safari-gold, #C99A2E);
+  background: #228B22;
+  color: #FFFFFF;
+  border: 2px solid #228B22;
   border-radius: var(--radius-btn, 4px);
   font-family: 'Outfit', sans-serif;
   font-weight: 700;
@@ -1631,10 +1631,10 @@ section {
 }
 
 .country-card-btn:hover {
-  background: var(--btn-hover, #B88A26);
-  border-color: var(--btn-hover, #B88A26);
-  color: var(--primary-green, #174A35);
-  box-shadow: 0 6px 18px rgba(201,154,46,0.35);
+  background: #000000;
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
   transform: translateY(-2px);
 }
 
@@ -1698,7 +1698,7 @@ section {
 
 .destination-location {
   font-size: 0.82rem;
-  color: var(--safari-gold, #C99A2E);
+  color: #FFFFFF;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.8px;
@@ -1706,7 +1706,7 @@ section {
   align-items: center;
   gap: 4px;
   margin-bottom: 0.2rem;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.65);
 }
 
 .destination-location .icon {
@@ -1742,29 +1742,35 @@ section {
   font-size: 0.9rem;
   font-weight: 700;
   margin-top: auto;
-  background: var(--safari-gold, #C99A2E);
-  color: var(--primary-green, #174A35);
-  border: 2px solid var(--safari-gold, #C99A2E);
+  background: #228B22;
+  color: #FFFFFF;
+  border: 2px solid #228B22;
   border-radius: var(--radius-btn, 4px);
   text-transform: uppercase;
   letter-spacing: 0.5px;
+}
+
+.destination-button:hover {
+  background: #000000;
+  border-color: #FFFFFF;
+  color: #FFFFFF;
 }
 
 /* ================================================================
    4. SAFARI PACKAGES SECTION
    ================================================================ */
 .featured-packages-area {
-  background-color:#FFFFFF ;
+  background-color: #FFFFFF;
 }
 
 .featured-packages-area .section-heading { color: var(--charcoal); }
 .featured-packages-area .section-subtext { color: var(--body-text); }
 
 .package-card {
-  background: #0A1E14;
+  background: #000000;
   border-radius: var(--radius-card);
   overflow: hidden;
-  box-shadow: 0 14px 34px rgba(23, 74, 53, 0.10);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.10);
   position: relative;
   height: 500px;
   opacity: 1;
@@ -1794,8 +1800,8 @@ section {
   background: linear-gradient(
     to bottom,
     transparent 25%,
-    rgba(23, 74, 53, 0.15) 45%,
-    rgba(10, 30, 20, 0.90) 100%
+    rgba(0, 0, 0, 0.25) 45%,
+    rgba(0, 0, 0, 0.90) 100%
   );
   pointer-events: none;
   z-index: 2;
@@ -1813,7 +1819,7 @@ section {
 @media (hover: hover) and (pointer: fine) {
   .package-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 18px 40px rgba(10, 28, 18, 0.24);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
   }
 
   .package-card:hover .package-image {
@@ -1850,7 +1856,7 @@ section {
 .package-price-text {
   font-size: 1.3rem;
   font-weight: 800;
-  color: var(--gold);
+  color: #FFFFFF;
   margin-bottom: 1.3rem;
 }
 
@@ -1861,7 +1867,7 @@ section {
 
 /* Section wrapper */
 .safari-editorial-section {
-  background-color: #FAFAF8;
+  background-color: #FFFFFF;
   padding: 5rem 5% 6rem;
 }
 
@@ -1878,7 +1884,7 @@ section {
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--safari-gold, #C99A2E);
+  color: #228B22;
   margin-bottom: 0.75rem;
 }
 
@@ -1886,7 +1892,7 @@ section {
   font-family: "Playfair Display", Georgia, serif;
   font-size: clamp(1.9rem, 3.5vw, 2.7rem);
   font-weight: 700;
-  color: var(--charcoal, #1A1A1A);
+  color: #000000;
   letter-spacing: -0.01em;
   line-height: 1.2;
   margin: 0;
@@ -1909,26 +1915,26 @@ section {
   align-items: center;
   width: 100%;
   max-width: 390px;
-  background-color: var(--white, #FFFFFF);
-  border: 1.5px solid #D8D2C5;
+  background-color: #FFFFFF;
+  border: 1.5px solid rgba(0, 0, 0, 0.22);
   border-radius: 50px;
   padding: 0.35rem 0.65rem 0.35rem 1.25rem;
-  box-shadow: 0 4px 16px rgba(23, 74, 53, 0.05);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
   transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .safari-search-container:hover {
-  border-color: var(--safari-gold, #C99A2E);
-  box-shadow: 0 6px 20px rgba(23, 74, 53, 0.08);
+  border-color: #228B22;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
 }
 
 .safari-search-container:focus-within {
-  border-color: var(--primary-green, #174A35);
-  box-shadow: 0 6px 22px rgba(23, 74, 53, 0.12), 0 0 0 3px rgba(201, 154, 46, 0.22);
+  border-color: #228B22;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.10), 0 0 0 3px rgba(34, 139, 34, 0.22);
 }
 
 .safari-search-icon {
-  color: var(--safari-gold, #C99A2E);
+  color: #228B22;
   font-size: 1rem;
   margin-right: 0.75rem;
   flex-shrink: 0;
@@ -1936,7 +1942,7 @@ section {
 }
 
 .safari-search-container:focus-within .safari-search-icon {
-  color: var(--primary-green, #174A35);
+  color: #000000;
 }
 
 .safari-search-input {
@@ -1946,13 +1952,13 @@ section {
   background: transparent;
   font-family: 'Outfit', sans-serif;
   font-size: 0.96rem;
-  color: var(--charcoal, #252525);
+  color: #000000;
   padding: 0.55rem 0;
   min-width: 0;
 }
 
 .safari-search-input::placeholder {
-  color: #8C877E;
+  color: rgba(0, 0, 0, 0.55);
   font-family: 'Outfit', sans-serif;
   font-size: 0.95rem;
   font-weight: 400;
@@ -1967,8 +1973,8 @@ section {
   height: 28px;
   border-radius: 50%;
   border: none;
-  background: rgba(23, 74, 53, 0.08);
-  color: var(--primary-green, #174A35);
+  background: rgba(0, 0, 0, 0.08);
+  color: #000000;
   cursor: pointer;
   font-size: 0.85rem;
   margin-left: 0.45rem;
@@ -1977,7 +1983,7 @@ section {
 }
 
 .safari-search-clear:hover {
-  background: var(--safari-gold, #C99A2E);
+  background: #228B22;
   color: #FFFFFF;
   transform: scale(1.08);
 }
@@ -1994,11 +2000,11 @@ section {
 }
 
 .safari-no-results-card {
-  background: var(--white, #FFFFFF);
-  border: 1px solid #E8E4DC;
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.14);
   border-radius: 14px;
   padding: 3rem 2rem;
-  box-shadow: 0 8px 30px rgba(23, 74, 53, 0.06);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2008,8 +2014,8 @@ section {
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  background: rgba(201, 154, 46, 0.12);
-  color: var(--safari-gold, #C99A2E);
+  background: rgba(34, 139, 34, 0.12);
+  color: #228B22;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2021,7 +2027,7 @@ section {
   font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(1.2rem, 2.5vw, 1.45rem);
   font-weight: 700;
-  color: var(--primary-green, #174A35);
+  color: #000000;
   margin: 0 0 1.35rem;
   line-height: 1.35;
 }
@@ -2030,7 +2036,7 @@ section {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  background-color: var(--primary-green, #174A35);
+  background-color: #228B22;
   color: #FFFFFF;
   font-family: 'Outfit', sans-serif;
   font-size: 0.86rem;
@@ -2042,14 +2048,14 @@ section {
   border-radius: 50px;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow: 0 4px 14px rgba(23, 74, 53, 0.15);
+  box-shadow: 0 4px 14px rgba(34, 139, 34, 0.22);
 }
 
 .safari-reset-btn:hover {
-  background-color: var(--safari-gold, #C99A2E);
+  background-color: #000000;
   color: #FFFFFF;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(201, 154, 46, 0.3);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
 }
 
 /* Country Section Collections (safaris.html) */
@@ -2065,7 +2071,7 @@ section {
 .safari-country-header {
   margin-bottom: 2.25rem;
   padding-bottom: 0.85rem;
-  border-bottom: 1px solid #E5E0D6;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.14);
   position: relative;
 }
 
@@ -2076,14 +2082,14 @@ section {
   left: 0;
   width: 70px;
   height: 2px;
-  background-color: var(--safari-gold, #C99A2E);
+  background-color: #228B22;
 }
 
 .safari-country-title {
   font-family: "Playfair Display", Georgia, serif;
   font-size: clamp(1.35rem, 2.4vw, 1.85rem);
   font-weight: 700;
-  color: var(--charcoal, #1A1A1A);
+  color: #000000;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   margin: 0;
@@ -2115,8 +2121,8 @@ section {
 .safari-ed-card {
   display: flex;
   flex-direction: column;
-  background: #ffffff;
-  border: 1px solid #E8E4DC;
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.12);
   border-radius: 4px;
   overflow: hidden;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.09);
@@ -2175,7 +2181,7 @@ section {
   font-weight: 500;
   letter-spacing: 0.015em;
   text-transform: none;
-  color: var(--charcoal, #1A1A1A);
+  color: #000000;
   margin: 0;
   line-height: 1.42;
   overflow-wrap: break-word;
@@ -2205,20 +2211,20 @@ section {
   font-family: "Outfit", sans-serif;
   font-size: 0.83rem;
   font-weight: 400;
-  color: #5a5a52;
+  color: rgba(0, 0, 0, 0.78);
   line-height: 1.6;
   margin: 0 0 1.1rem;
   flex: 1;
 }
 
-/* Thin gold rule accent above button */
+/* Thin green rule accent above button */
 .safari-ed-rule {
   display: block;
   width: 32px;
   height: 1px;
-  background: var(--safari-gold, #C99A2E);
+  background: #228B22;
   margin-bottom: 1.1rem;
-  opacity: 0.55;
+  opacity: 0.7;
   border: none;
   flex-shrink: 0;
 }
@@ -2233,8 +2239,8 @@ section {
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #ffffff;
-  background: var(--safari-olive, #174A35);
+  color: #FFFFFF;
+  background: #228B22;
   text-decoration: none;
   padding: 0.6rem 1.1rem;
   border-radius: 2px;
@@ -2243,7 +2249,8 @@ section {
 }
 
 .safari-ed-link:hover {
-  background: var(--safari-gold, #C99A2E);
+  background: #000000;
+  color: #FFFFFF;
   transform: translateX(3px);
 }
 
@@ -2380,7 +2387,7 @@ section {
   font-family: 'Playfair Display', serif;
   font-size: 2.2rem;
   font-weight: 700;
-  color: var(--primary-green, #1E3A34);
+  color: #000000;
   margin-bottom: 2.5rem;
   line-height: 1.3;
 }
@@ -2390,7 +2397,7 @@ section {
   display: block;
   width: 60px;
   height: 3px;
-  background: linear-gradient(90deg, var(--gold, #C89B3C), var(--burnt-orange, #C46A2D));
+  background: #228B22;
   margin-top: 1rem;
   border-radius: 2px;
 }
@@ -2401,7 +2408,7 @@ section {
   align-items: flex-start;
   gap: 1.4rem;
   padding: 1.6rem 0;
-  border-bottom: 1px solid rgba(30, 58, 52, 0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .why-reason:last-child {
@@ -2413,12 +2420,12 @@ section {
   flex-shrink: 0;
   width: 44px;
   height: 44px;
-  background: rgba(200, 155, 60, 0.1);
+  background: rgba(34, 139, 34, 0.12);
   border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--gold, #C89B3C);
+  color: #228B22;
   font-size: 1.15rem;
   margin-top: 2px;
 }
@@ -2431,14 +2438,14 @@ section {
   font-family: 'Playfair Display', serif;
   font-size: 1.2rem;
   font-weight: 700;
-  color: var(--primary-green, #1E3A34);
+  color: #000000;
   margin-bottom: 0.45rem;
 }
 
 .why-reason-desc {
   font-family: 'Outfit', sans-serif;
   font-size: 0.95rem;
-  color: var(--body-text, #555555);
+  color: rgba(0, 0, 0, 0.8);
   line-height: 1.7;
   margin: 0;
 }
@@ -2532,7 +2539,7 @@ section {
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(14,28,21,0);
+  background: rgba(0, 0, 0, 0);
   pointer-events: none;
 }
 
@@ -2575,14 +2582,14 @@ section {
 }
 
 #lightbox-close:hover {
-  color: var(--gold);
+  color: #228B22;
 }
 
 /* ================================================================
    7. TRIPADVISOR SECTION
    ================================================================ */
 .tripadvisor-area {
-  background-color: var(--warm-beige);
+  background-color: #FFFFFF;
 }
 
 .tripadvisor-container {
@@ -2593,26 +2600,26 @@ section {
 .tripadvisor-card {
   max-width: 780px;
   margin: 0 auto;
-  background: var(--white);
+  background: #FFFFFF;
   padding: 3.5rem 2.75rem;
   border-radius: var(--radius-card);
   text-align: center;
-  box-shadow: var(--shadow-card);
-  border-top: 4px solid var(--gold);
-  border-bottom: 1px solid rgba(23, 74, 53, 0.08);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-top: 4px solid #228B22;
 }
 
 .tripadvisor-badge {
   width: 76px;
   height: 76px;
   border-radius: 50%;
-  background-color: #34E0A1;
-  color: #000000;
+  background-color: #228B22;
+  color: #FFFFFF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 1.25rem;
-  box-shadow: 0 8px 24px rgba(0, 170, 108, 0.22);
+  box-shadow: 0 8px 24px rgba(34, 139, 34, 0.25);
 }
 
 .tripadvisor-owl-logo {
@@ -2631,9 +2638,9 @@ section {
   font-weight: 700;
   letter-spacing: 1.8px;
   text-transform: uppercase;
-  color: var(--safari-olive);
-  background: var(--ivory);
-  border: 1px solid rgba(201, 154, 46, 0.38);
+  color: #228B22;
+  background: #FFFFFF;
+  border: 1px solid #228B22;
   padding: 0.35rem 1rem;
   border-radius: var(--radius-pill);
 }
@@ -2642,7 +2649,7 @@ section {
   font-family: 'Playfair Display', serif;
   font-size: clamp(1.85rem, 3.2vw, 2.55rem);
   font-weight: 700;
-  color: var(--safari-olive);
+  color: #000000;
   margin-bottom: 1rem;
   line-height: 1.25;
 }
@@ -2650,7 +2657,7 @@ section {
 .tripadvisor-divider {
   width: 64px;
   height: 3px;
-  background: var(--gold);
+  background: #228B22;
   margin: 0 auto 1.35rem;
   border-radius: 2px;
 }
@@ -2660,7 +2667,7 @@ section {
   margin: 0 auto 2rem;
   font-size: 1.06rem;
   line-height: 1.75;
-  color: var(--body-text);
+  color: #000000;
 }
 
 .tripadvisor-btn {
@@ -2668,38 +2675,38 @@ section {
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
-  background-color: var(--safari-olive);
-  color: var(--white);
+  background-color: #228B22;
+  color: #FFFFFF;
   padding: 1rem 2.15rem;
   border-radius: var(--radius-pill);
   font-weight: 600;
   font-size: 0.98rem;
   letter-spacing: 0.4px;
   text-decoration: none;
-  border: 2px solid var(--safari-olive);
-  box-shadow: 0 8px 20px rgba(23, 74, 53, 0.18);
+  border: 2px solid #228B22;
+  box-shadow: 0 8px 20px rgba(34, 139, 34, 0.22);
   transition: var(--transition);
 }
 
 .tripadvisor-btn:hover {
-  background-color: var(--gold);
-  border-color: var(--gold);
-  color: var(--safari-olive);
+  background-color: #000000;
+  border-color: #000000;
+  color: #FFFFFF;
   transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(201, 154, 46, 0.28);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
 }
 
 /* ================================================================
    8. CTA SECTION
    ================================================================ */
 .booking-cta-area {
-  background-image: linear-gradient(rgba(30,58,52,0.85), rgba(30,58,52,0.85)),
+  background-image: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.78)),
     url('images/elephant.webp');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
   text-align: center;
-  color: var(--white);
+  color: #FFFFFF;
   padding: 9rem 5%;
   position: relative;
   overflow: hidden;
@@ -2714,29 +2721,31 @@ section {
 
 .cta-heading {
   font-size: 3.5rem;
-  color: var(--white);
+  color: #FFFFFF;
   margin-bottom: 1.5rem;
 }
 
 .cta-paragraph {
   font-size: 1.15rem;
   margin-bottom: 2.5rem;
-  color: rgba(255,255,255,0.88);
+  color: rgba(255,255,255,0.90);
   line-height: 1.75;
 }
 
 .cta-btn {
-  background-color: var(--safari-gold, #C99A2E);
-  color: var(--primary-green, #174A35);
-  box-shadow: 0 4px 20px rgba(201,154,46,0.35);
-  transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  background-color: #228B22;
+  color: #FFFFFF;
+  border: 2px solid #228B22;
+  box-shadow: 0 4px 20px rgba(34, 139, 34, 0.35);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, color 0.25s ease;
 }
 
 .cta-btn:hover {
-  background-color: var(--btn-hover, #B88A26);
-  box-shadow: 0 6px 28px rgba(201,154,46,0.5);
+  background-color: #FFFFFF;
+  border-color: #FFFFFF;
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.35);
   transform: translateY(-2px);
-  color: var(--primary-green, #174A35);
+  color: #000000;
 }
 
 /* CTA logo watermark */
@@ -2815,13 +2824,14 @@ section {
 }
 
 .footer-link {
-  color: rgba(255,255,255,0.72);
+  color: rgba(255,255,255,0.86);
   font-size: 0.93rem;
   transition: color 0.25s ease, padding-left 0.25s ease;
 }
 
 .footer-link:hover {
-  color: var(--gold);
+  color: #FFFFFF;
+  text-decoration: underline;
   padding-left: 5px;
 }
 
@@ -2841,7 +2851,7 @@ section {
   height: 40px;
   border-radius: 50%;
   background-color: #FFFFFF;
-  color: #1E3A34;
+  color: #000000;
   font-size: 1.15rem;
   line-height: 1;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
@@ -2902,7 +2912,7 @@ section {
 }
 
 .footer-contact-text {
-  color: rgba(255,255,255,0.72);
+  color: rgba(255,255,255,0.88);
   margin-bottom: 0.9rem;
   font-size: 0.93rem;
 }
@@ -2910,8 +2920,8 @@ section {
 .footer-bottom-bar {
   text-align: center;
   padding-top: 2rem;
-  border-top: 1px solid rgba(255,255,255,0.1);
-  color: rgba(255,255,255,0.4);
+  border-top: 1px solid rgba(255,255,255,0.18);
+  color: rgba(255,255,255,0.82);
   font-size: 0.88rem;
 }
 
@@ -2996,16 +3006,16 @@ section {
    ================================================================ */
 /* Make sure alternating pattern works correctly */
 #safari-packages-section,
-.featured-packages-area { background-color: var(--warm-beige); }
+.featured-packages-area { background-color: rgba(0, 0, 0, 0.03); }
 
 #why-choose-us-section,
-.why-choose-area { background-color: var(--white, #FFFFFF); }
+.why-choose-area { background-color: #FFFFFF; }
 
 #gallery-section,
-.photo-gallery-area { background-color: var(--white); }
+.photo-gallery-area { background-color: #FFFFFF; }
 
 #tripadvisor-section,
-.tripadvisor-area { background-color: var(--warm-beige); }
+.tripadvisor-area { background-color: rgba(0, 0, 0, 0.03); }
 
 /* ================================================================
    ABOUT PAGE — SPECIAL STYLES
@@ -3028,7 +3038,7 @@ section {
   font-family: 'Playfair Display', serif;
   font-size: 1.15rem;
   font-style: italic;
-  color: var(--gold);
+  color: #228B22;
   max-width: 650px;
   margin: 0 auto;
   line-height: 1.6;
@@ -3055,17 +3065,17 @@ section {
    ================================================================ */
 .contact-area {
   padding: 5rem 5%;
-  background: var(--ivory);
+  background: #FFFFFF;
 }
 
 .contact-form-wrapper {
   max-width: 760px;
   margin: 2.2rem auto 0;
-  background: var(--white);
+  background: #FFFFFF;
   padding: 2.5rem;
   border-radius: 14px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
-  border: 1px solid rgba(30, 58, 52, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.12);
 }
 
 .form-grid {
@@ -3089,11 +3099,11 @@ section {
   font-family: 'Outfit', sans-serif;
   font-weight: 600;
   font-size: 0.92rem;
-  color: var(--charcoal);
+  color: #000000;
 }
 
 .required-asterisk {
-  color: #c93b2b;
+  color: #228B22;
 }
 
 .whatsapp-submit-btn {
@@ -3105,11 +3115,11 @@ section {
 }
 
 .form-control {
-  background: var(--white);
-  border: 1.5px solid var(--warm-taupe, #CBB89A);
+  background: #FFFFFF;
+  border: 1.5px solid rgba(0, 0, 0, 0.22);
   border-radius: 8px;
   padding: 0.85rem 1rem;
-  color: var(--charcoal);
+  color: #000000;
   font-family: 'Outfit', sans-serif;
   font-size: 1rem;
   width: 100%;
@@ -3119,16 +3129,18 @@ section {
 
 .form-control:focus {
   outline: none;
-  border-color: var(--primary-green);
-  box-shadow: 0 0 0 3px rgba(23,74,53,0.1);
+  border-color: #228B22;
+  box-shadow: 0 0 0 3px rgba(34, 139, 34, 0.15);
 }
 
 .form-control.is-invalid {
-  border-color: #e05252;
+  border-color: #000000;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.15);
 }
 
 .error-message {
-  color: #e05252;
+  color: #000000;
+  font-weight: 600;
   font-size: 0.83rem;
   margin-top: 0.3rem;
   display: block;
@@ -3184,7 +3196,7 @@ section {
   white-space: nowrap;
   padding: 11px 20px 11px 18px;
   border-radius: 50px;
-  box-shadow: 8PX 8px 14px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(32, 201, 104, 0.2);
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(34, 139, 34, 0.25);
   transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
   z-index: 99999;
   cursor: pointer;
@@ -3212,10 +3224,10 @@ section {
 }
 
 .whatsapp-float:hover {
-  background-color: #1CAE5A;
+  background-color: #000000;
   color: #FFFFFF !important;
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22), 0 3px 8px rgba(28, 174, 90, 0.25);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22), 0 3px 8px rgba(0, 0, 0, 0.25);
 }
 
 .whatsapp-float:active {
@@ -3224,7 +3236,7 @@ section {
 }
 
 .whatsapp-float:focus-visible {
-  outline: 2px solid #20C968;
+  outline: 2px solid #228B22;
   outline-offset: 3px;
 }
 
@@ -3256,7 +3268,7 @@ a.whatsapp-float {
   display: block;
   width: 28px;
   height: 3px;
-  background-color: var(--primary-green, #1E3A34);
+  background-color: #000000;
   transition: all 0.3s ease;
   border-radius: 3px;
 }
@@ -3415,7 +3427,7 @@ a.whatsapp-float {
   }
 
   .nav-link {
-    color: var(--primary-green, #1E3A34);
+    color: #000000;
     font-size: 0.95rem;
     min-height: 44px;
     display: flex;
@@ -3452,7 +3464,7 @@ a.whatsapp-float {
     border: none;
     cursor: pointer;
     padding: 0.65rem 0.8rem;
-    color: var(--primary-green, #1E3A34);
+    color: #000000;
     font-size: 0.9rem;
     margin-left: 0;
   }
@@ -3479,10 +3491,10 @@ a.whatsapp-float {
     max-width: 100% !important;
     flex-basis: 100%;
     box-shadow: none;
-    border: none;
+    border: 1px solid rgba(0, 0, 0, 0.08);
     border-radius: 8px;
     padding: 0 1rem;
-    background: #F8F9F8;
+    background: #FFFFFF;
     max-height: 0;
     overflow: hidden;
     opacity: 0;
@@ -3512,7 +3524,7 @@ a.whatsapp-float {
   }
 
   .dropdown-country-heading {
-    border-bottom: 1px solid var(--gold, #C89B3C);
+    border-bottom: 1px solid #228B22;
     margin-bottom: 0.4rem;
   }
 
@@ -3536,7 +3548,7 @@ a.whatsapp-float {
     margin-top: 0.8rem;
     padding-top: 0.7rem;
     text-align: center;
-    border-top: 1px solid rgba(200, 155, 60, 0.22);
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
   }
 
   .dropdown-view-more-link {
@@ -3866,14 +3878,14 @@ a.whatsapp-float {
   text-align: center;
   margin-bottom: 3.5rem;
   padding-bottom: 2rem;
-  border-bottom: 1px solid rgba(30, 58, 52, 0.12);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
 }
 
 .pkg-title {
   font-family: 'Playfair Display', serif;
   font-size: clamp(2.2rem, 4vw, 3.2rem);
   font-weight: 700;
-  color: var(--primary-green, #1E3A34);
+  color: #000000;
   line-height: 1.25;
   margin-bottom: 0.8rem;
 }
@@ -3882,7 +3894,7 @@ a.whatsapp-float {
   display: block;
   width: 60px;
   height: 3px;
-  background: var(--gold, #C89B3C);
+  background: #228B22;
   margin: 1rem auto 0;
   border-radius: 2px;
 }
@@ -3896,12 +3908,12 @@ a.whatsapp-float {
   font-family: 'Playfair Display', serif;
   font-size: clamp(1.6rem, 3vw, 2.2rem);
   font-weight: 700;
-  color: var(--primary-green, #1E3A34);
+  color: #000000;
   text-transform: uppercase;
   letter-spacing: 1px;
   margin-bottom: 2.2rem;
   padding-bottom: 0.8rem;
-  border-bottom: 2px solid var(--gold, #C89B3C);
+  border-bottom: 2px solid #228B22;
   display: inline-block;
 }
 
@@ -3911,7 +3923,7 @@ a.whatsapp-float {
   margin-top: 1rem;
 }
 
-/* Continuous subtle vertical gold line */
+/* Continuous subtle vertical green line */
 .itinerary-timeline::before {
   content: '';
   position: absolute;
@@ -3919,7 +3931,7 @@ a.whatsapp-float {
   bottom: 24px;
   left: 6px;
   width: 2px;
-  background: var(--gold, #C89B3C);
+  background: #228B22;
   opacity: 0.7;
 }
 
@@ -3940,16 +3952,16 @@ a.whatsapp-float {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: var(--gold, #C89B3C);
-  border: 3px solid var(--ivory, #F9F7F2);
-  box-shadow: 0 0 0 2px var(--gold, #C89B3C);
+  background: #228B22;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 0 0 2px #228B22;
   z-index: 2;
   transition: transform 0.25s ease, background-color 0.25s ease;
 }
 
 .itinerary-day:hover .itinerary-marker {
   transform: scale(1.2);
-  background: var(--primary-green, #1E3A34);
+  background: #000000;
 }
 
 .itinerary-day-content {
@@ -3960,7 +3972,7 @@ a.whatsapp-float {
   font-family: 'Playfair Display', serif;
   font-size: 1.35rem;
   font-weight: 700;
-  color: var(--primary-green, #1E3A34);
+  color: #000000;
   text-transform: uppercase;
   letter-spacing: 0.8px;
   line-height: 1.2;
@@ -3971,13 +3983,13 @@ a.whatsapp-float {
   font-family: 'Playfair Display', serif;
   font-size: 1.12rem;
   font-weight: 600;
-  color: var(--charcoal, #202020);
+  color: #000000;
   line-height: 1.45;
   margin: 0 0 0.75rem 0;
 }
 
 .itinerary-description {
-  color: var(--body-text, #555555);
+  color: rgba(0, 0, 0, 0.8);
   font-family: 'Outfit', sans-serif;
   font-size: 1.02rem;
   line-height: 1.75;
@@ -3986,24 +3998,24 @@ a.whatsapp-float {
 
 /* Enquiry Form Section */
 .pkg-enquiry-section {
-  background: var(--white, #FFFFFF);
+  background: #FFFFFF;
   border-radius: 16px;
   padding: 2.8rem 2.5rem;
   box-shadow: 0 6px 25px rgba(0, 0, 0, 0.06);
-  border: 1px solid rgba(30, 58, 52, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .pkg-enquiry-heading {
   font-family: 'Playfair Display', serif;
   font-size: clamp(1.4rem, 2.5vw, 1.9rem);
   font-weight: 700;
-  color: var(--primary-green, #1E3A34);
+  color: #000000;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   text-align: center;
   margin-bottom: 2rem;
   padding-bottom: 1rem;
-  border-bottom: 2px solid var(--gold, #C89B3C);
+  border-bottom: 2px solid #228B22;
 }
 
 .pkg-enquiry-form {
@@ -4032,15 +4044,15 @@ a.whatsapp-float {
   font-family: 'Outfit', sans-serif;
   font-weight: 600;
   font-size: 0.92rem;
-  color: var(--charcoal, #202020);
+  color: #000000;
 }
 
 .pkg-form-control {
-  background: var(--white, #FFFFFF);
-  border: 1.5px solid var(--warm-taupe, #CBB89A);
+  background: #FFFFFF;
+  border: 1.5px solid rgba(0, 0, 0, 0.22);
   border-radius: 8px;
   padding: 0.85rem 1rem;
-  color: var(--charcoal, #252525);
+  color: #000000;
   font-family: 'Outfit', sans-serif;
   font-size: 0.97rem;
   width: 100%;
@@ -4050,8 +4062,8 @@ a.whatsapp-float {
 .pkg-form-control:focus {
   outline: none;
   background: #FFFFFF;
-  border-color: var(--primary-green, #174A35);
-  box-shadow: 0 0 0 3px rgba(23, 74, 53, 0.1);
+  border-color: #228B22;
+  box-shadow: 0 0 0 3px rgba(34, 139, 34, 0.14);
 }
 
 .pkg-form-submit {
@@ -4071,17 +4083,17 @@ a.whatsapp-float {
   cursor: pointer;
   border: none;
   border-radius: 6px;
-  background-color: var(--safari-gold, #C99A2E);
-  color: var(--primary-green, #174A35);
+  background-color: #228B22;
+  color: #FFFFFF;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 14px rgba(201, 154, 46, 0.3);
+  box-shadow: 0 4px 14px rgba(34, 139, 34, 0.28);
 }
 
 .pkg-submit-btn:hover {
-  background-color: var(--btn-hover, #B88A26);
-  color: var(--primary-green, #174A35);
+  background-color: #000000;
+  color: #FFFFFF;
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(201, 154, 46, 0.45);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
 }
 
 @media (max-width: 768px) {
@@ -4147,7 +4159,7 @@ a.whatsapp-float {
   font-style: italic;
   font-size: 1.15rem;
   line-height: 1.8;
-  color: var(--charcoal, #202020);
+  color: #000000;
   max-width: 760px;
   margin: 0.8rem auto 0;
   text-align: center;
@@ -4158,8 +4170,8 @@ a.whatsapp-float {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1.2rem;
-  background: var(--ivory, #F9F7F2);
-  border: 1px solid rgba(23, 74, 53, 0.1);
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.12);
   border-radius: 12px;
   padding: 1.5rem 1.8rem;
   margin-bottom: 3.5rem;
@@ -4177,14 +4189,14 @@ a.whatsapp-float {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--safari-gold, #C99A2E);
+  color: #228B22;
 }
 
 .pkg-meta-value {
   font-family: 'Outfit', sans-serif;
   font-size: 1.02rem;
   font-weight: 600;
-  color: var(--primary-green, #174A35);
+  color: #000000;
   line-height: 1.35;
 }
 
@@ -4197,7 +4209,7 @@ a.whatsapp-float {
   font-family: 'Outfit', sans-serif;
   font-size: 1.02rem;
   line-height: 1.8;
-  color: var(--body-text, #555555);
+  color: rgba(0, 0, 0, 0.82);
   margin: 0 0 1rem 0;
 }
 
@@ -4217,7 +4229,7 @@ a.whatsapp-float {
   font-family: 'Outfit', sans-serif;
   font-size: 1.02rem;
   line-height: 1.6;
-  color: var(--charcoal, #202020);
+  color: #000000;
 }
 
 .pkg-highlight-item::before {
@@ -4225,7 +4237,7 @@ a.whatsapp-float {
   position: absolute;
   left: 0;
   top: 0;
-  color: var(--safari-gold, #C99A2E);
+  color: #228B22;
   font-weight: 700;
   font-size: 1.05rem;
 }
@@ -4239,25 +4251,25 @@ a.whatsapp-float {
 }
 
 .pkg-inc-card {
-  background: var(--white, #FFFFFF);
-  border: 1px solid rgba(23, 74, 53, 0.08);
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.12);
   border-radius: 12px;
   padding: 1.8rem;
 }
 
 .pkg-inc-card.included {
-  border-top: 4px solid var(--safari-olive, #174A35);
+  border-top: 4px solid #228B22;
 }
 
 .pkg-inc-card.excluded {
-  border-top: 4px solid #B84A39;
+  border-top: 4px solid #000000;
 }
 
 .pkg-inc-title {
   font-family: 'Playfair Display', serif;
   font-size: 1.18rem;
   font-weight: 700;
-  color: var(--primary-green, #174A35);
+  color: #000000;
   margin: 0 0 1rem 0;
 }
 
@@ -4274,7 +4286,7 @@ a.whatsapp-float {
   font-family: 'Outfit', sans-serif;
   font-size: 0.95rem;
   line-height: 1.55;
-  color: var(--body-text, #555555);
+  color: rgba(0, 0, 0, 0.82);
   position: relative;
   padding-left: 1.4rem;
 }
@@ -4284,7 +4296,7 @@ a.whatsapp-float {
   position: absolute;
   left: 0;
   top: 0;
-  color: var(--safari-olive, #174A35);
+  color: #228B22;
   font-weight: 800;
   font-size: 1.1rem;
 }
@@ -4294,15 +4306,16 @@ a.whatsapp-float {
   position: absolute;
   left: 0;
   top: 0;
-  color: #B84A39;
+  color: #000000;
   font-weight: 800;
   font-size: 1.1rem;
 }
 
 /* Price Box */
 .pkg-price-banner {
-  background: linear-gradient(135deg, #174A35 0%, #0E2C20 100%);
-  color: var(--white, #FFFFFF);
+  background: #000000;
+  color: #FFFFFF;
+  border: 1px solid #228B22;
   border-radius: 12px;
   padding: 2rem 2.2rem;
   display: flex;
@@ -4318,7 +4331,7 @@ a.whatsapp-float {
   font-size: 0.8rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--safari-gold, #C99A2E);
+  color: #FFFFFF;
   margin-bottom: 0.35rem;
 }
 
@@ -4326,22 +4339,22 @@ a.whatsapp-float {
   font-family: 'Playfair Display', serif;
   font-size: 2.2rem;
   font-weight: 700;
-  color: var(--white, #FFFFFF);
+  color: #FFFFFF;
   line-height: 1;
 }
 
 .pkg-price-note {
   font-family: 'Outfit', sans-serif;
   font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.82);
   margin-top: 0.4rem;
 }
 
 .pkg-price-cta-btn {
   display: inline-block;
   padding: 0.95rem 2rem;
-  background-color: var(--safari-gold, #C99A2E);
-  color: var(--primary-green, #174A35);
+  background-color: #228B22;
+  color: #FFFFFF;
   font-family: 'Outfit', sans-serif;
   font-weight: 700;
   font-size: 0.92rem;
@@ -4353,8 +4366,8 @@ a.whatsapp-float {
 }
 
 .pkg-price-cta-btn:hover {
-  background-color: var(--white, #FFFFFF);
-  color: var(--primary-green, #174A35);
+  background-color: #FFFFFF;
+  color: #000000;
 }
 
 /* Responsive Rules for Detail Sections */
