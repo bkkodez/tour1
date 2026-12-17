@@ -567,7 +567,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
     // 4. SCROLL REVEAL ANIMATIONS
     // ==========================================
-    const revealElements = document.querySelectorAll('.country-card, .destination-card, .feature-box, .testimonial-card');
+    const revealElements = document.querySelectorAll('.country-card, .destination-card, .feature-box, .tripadvisor-card');
     
     // Set initial state class
     revealElements.forEach(el => el.classList.add('fade-up'));

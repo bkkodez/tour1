@@ -280,6 +280,12 @@ button,
   transform: translateY(-1px);
 }
 
+.top-social-links a .social-icon-svg {
+  width: 1.05em;
+  height: 1.05em;
+  display: block;
+}
+
 /* --- Main Navigation Bar (Solid White) --- */
 .main-navbar-bar {
   background-color: #FFFFE0;
@@ -2568,57 +2574,114 @@ section {
 }
 
 /* ================================================================
-   7. TESTIMONIAL SECTION
+   7. TRIPADVISOR SECTION
    ================================================================ */
-.reviews-area {
+.tripadvisor-area {
   background-color: var(--warm-beige);
 }
 
-.reviews-area .section-heading { color: var(--charcoal); }
-.reviews-area .section-subtext { color: var(--body-text); }
-
-.testimonials-grid-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2.5rem;
+.tripadvisor-container {
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-.testimonial-card {
+.tripadvisor-card {
+  max-width: 780px;
+  margin: 0 auto;
   background: var(--white);
-  padding: 3rem 2.2rem;
+  padding: 3.5rem 2.75rem;
   border-radius: var(--radius-card);
-  position: relative;
+  text-align: center;
   box-shadow: var(--shadow-card);
-  z-index: 1;
+  border-top: 4px solid var(--gold);
+  border-bottom: 1px solid rgba(23, 74, 53, 0.08);
 }
 
-.testimonial-card::before {
-  content: '\201C';
-  position: absolute;
-  top: 12px;
-  left: 22px;
-  font-size: 6rem;
-  color: var(--gold);
-  font-family: serif;
-  opacity: 0.15;
-  z-index: -1;
-  line-height: 1;
+.tripadvisor-badge {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background-color: #34E0A1;
+  color: #000000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+  box-shadow: 0 8px 24px rgba(0, 170, 108, 0.22);
 }
 
-.testimonial-review-text {
-  font-size: 1.05rem;
-  font-style: italic;
-  color: var(--body-text);
-  margin-bottom: 1.5rem;
-  line-height: 1.75;
+.tripadvisor-owl-logo {
+  width: 44px;
+  height: 44px;
+  display: block;
 }
 
-.testimonial-customer-name {
-  font-weight: 800;
-  color: var(--primary-green);
+.tripadvisor-brand-row {
+  margin-bottom: 0.9rem;
+}
+
+.tripadvisor-brand-label {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  font-size: 0.9rem;
+  color: var(--safari-olive);
+  background: var(--ivory);
+  border: 1px solid rgba(201, 154, 46, 0.38);
+  padding: 0.35rem 1rem;
+  border-radius: var(--radius-pill);
+}
+
+.tripadvisor-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  font-weight: 700;
+  color: var(--safari-olive);
+  margin-bottom: 1rem;
+  line-height: 1.25;
+}
+
+.tripadvisor-divider {
+  width: 64px;
+  height: 3px;
+  background: var(--gold);
+  margin: 0 auto 1.35rem;
+  border-radius: 2px;
+}
+
+.tripadvisor-text {
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  font-size: 1.06rem;
+  line-height: 1.75;
+  color: var(--body-text);
+}
+
+.tripadvisor-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  background-color: var(--safari-olive);
+  color: var(--white);
+  padding: 1rem 2.15rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.98rem;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+  border: 2px solid var(--safari-olive);
+  box-shadow: 0 8px 20px rgba(23, 74, 53, 0.18);
+  transition: var(--transition);
+}
+
+.tripadvisor-btn:hover {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: var(--safari-olive);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(201, 154, 46, 0.28);
 }
 
 /* ================================================================
@@ -2814,6 +2877,17 @@ section {
   color: #000000;
 }
 
+.footer-socials .social-link.social-tripadvisor {
+  background-color: #FFFFFF;
+  color: #00AA6C;
+}
+
+.footer-socials .social-link .social-icon-svg {
+  width: 1.05em;
+  height: 1.05em;
+  display: block;
+}
+
 .footer-socials .social-link:hover {
   transform: translateY(-3px) scale(1.06);
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
@@ -2826,6 +2900,11 @@ section {
 .footer-socials .social-link.social-x:hover,
 .footer-socials .social-link.social-tiktok:hover {
   background-color: #000000;
+  color: #FFFFFF;
+}
+
+.footer-socials .social-link.social-tripadvisor:hover {
+  background-color: #00AA6C;
   color: #FFFFFF;
 }
 
@@ -2932,8 +3011,8 @@ section {
 #gallery-section,
 .photo-gallery-area { background-color: var(--white); }
 
-#testimonial-section,
-.reviews-area { background-color: var(--warm-beige); }
+#tripadvisor-section,
+.tripadvisor-area { background-color: var(--warm-beige); }
 
 /* ================================================================
    ABOUT PAGE — SPECIAL STYLES
@@ -3090,6 +3169,10 @@ section {
   width: auto;
   object-fit: contain;
   margin-bottom: 0.6rem;
+  background-color: #FFFFE0;
+  padding: 6px 14px;
+  border-radius: 10px;
+  box-sizing: content-box;
   filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
 }
 
@@ -3565,9 +3648,22 @@ a.whatsapp-float {
 
   .cards-grid-container,
   .gallery-container,
-  .testimonials-grid-container,
   .footer-content-wrapper {
     grid-template-columns: 1fr;
+  }
+
+  .tripadvisor-card {
+    padding: 2.35rem 1.35rem;
+  }
+
+  .tripadvisor-text {
+    font-size: 0.98rem;
+  }
+
+  .tripadvisor-btn {
+    width: 100%;
+    padding: 0.95rem 1.25rem;
+    min-height: 46px;
   }
 
   .package-card {
