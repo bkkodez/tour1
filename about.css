@@ -281,7 +281,7 @@
   position: absolute;
   bottom: 24px;
   left: 24px;
-  background: rgba(23, 74, 53, 0.94);
+  background: #228b22;
   backdrop-filter: blur(8px);
   color: #ffffff;
   padding: 1.1rem 1.4rem;
@@ -297,7 +297,7 @@
   font-family: 'Outfit', sans-serif;
   font-size: 1.8rem;
   font-weight: 800;
-  color: var(--safari-gold, #C99A2E);
+  color: #0000;
   line-height: 1;
 }
 
