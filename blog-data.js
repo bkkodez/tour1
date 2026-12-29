@@ -4,30 +4,22 @@
  * FUTURE ARTICLE MANAGEMENT GUIDE:
  * To add, edit, or remove articles on blog.html & blog-post.html:
  * 1. Add or edit an entry inside `window.SAFARI_JOURNAL_ARTICLES` below.
- * 2. Keep `category` matching one of the official filter categories:
- *    - "Wildlife & Primates"
- *    - "Destinations"
- *    - "Safari Experiences"
- *    - "Culture & People"
- *    - "Travel Tips"
- *    - "East African Discoveries"
- * 3. Set `featured: true` on ONE article to highlight it in the Featured Story slot.
- * 4. Keep descriptions concise (one short sentence works best).
- * 5. For standalone SEO-friendly URLs when publishing:
+ * 2. Assign `country` as either "Uganda" or "Rwanda".
+ * 3. Keep `category` concise (e.g., "Wildlife & Primates", "Destinations",
+ *    "Safari Experiences", "Culture & People", "Travel Tips").
+ * 4. Set `featured: true` on ONE article to highlight it in the Featured Story slot.
+ * 5. Keep descriptions concise (one short sentence works best).
+ * 6. For standalone SEO-friendly URLs when publishing:
  *    - Duplicate `blog-post.html` with an SEO filename.
  *    - Add your full written article inside `<div class="article-prose">`.
  *    - Point `url` below to that file.
  * ============================================================================
  */
 
-window.SAFARI_JOURNAL_CATEGORIES = [
-  "All Stories",
-  "Wildlife & Primates",
-  "Destinations",
-  "Safari Experiences",
-  "Culture & People",
-  "Travel Tips",
-  "East African Discoveries"
+window.SAFARI_JOURNAL_COUNTRIES = [
+  "All Countries",
+  "Uganda",
+  "Rwanda"
 ];
 
 window.SAFARI_JOURNAL_ARTICLES = [
@@ -35,6 +27,7 @@ window.SAFARI_JOURNAL_ARTICLES = [
     id: "placeholder-featured-story",
     slug: "featured-story-placeholder",
     featured: true,
+    country: "Uganda",
     category: "Wildlife & Primates",
     title: "Into East Africa's Mountain Rainforests",
     excerpt: "Sample featured story introduction exploring Uganda and Rwanda's mist-covered gorilla habitats.",
@@ -52,6 +45,7 @@ window.SAFARI_JOURNAL_ARTICLES = [
     id: "placeholder-story-01",
     slug: "wildlife-primates-placeholder",
     featured: false,
+    country: "Uganda",
     category: "Wildlife & Primates",
     title: "Chimpanzee Trails & Forest Canopy Notes",
     excerpt: "A brief placeholder summary for your upcoming primate tracking feature.",
@@ -69,6 +63,7 @@ window.SAFARI_JOURNAL_ARTICLES = [
     id: "placeholder-story-02",
     slug: "destinations-placeholder",
     featured: false,
+    country: "Rwanda",
     category: "Destinations",
     title: "Lakes & Rolling Hills of East Africa",
     excerpt: "A short placeholder overview for a regional lakes and highland destination guide.",
@@ -86,6 +81,7 @@ window.SAFARI_JOURNAL_ARTICLES = [
     id: "placeholder-story-03",
     slug: "safari-experiences-placeholder",
     featured: false,
+    country: "Uganda",
     category: "Safari Experiences",
     title: "Dawn Game Drives Across the Savannah",
     excerpt: "A short placeholder summary introducing classic East African wildlife drives.",
@@ -103,6 +99,7 @@ window.SAFARI_JOURNAL_ARTICLES = [
     id: "placeholder-story-04",
     slug: "culture-people-placeholder",
     featured: false,
+    country: "Uganda",
     category: "Culture & People",
     title: "Heritage, Craft & Local Hospitality",
     excerpt: "A brief placeholder note highlighting community traditions and cultural encounters.",
@@ -120,6 +117,7 @@ window.SAFARI_JOURNAL_ARTICLES = [
     id: "placeholder-story-05",
     slug: "travel-tips-placeholder",
     featured: false,
+    country: "Uganda",
     category: "Travel Tips",
     title: "Seasonal Packing & Trail Preparation",
     excerpt: "A short placeholder overview for practical safari planning and packing tips.",
@@ -137,6 +135,7 @@ window.SAFARI_JOURNAL_ARTICLES = [
     id: "placeholder-story-06",
     slug: "east-african-discoveries-placeholder",
     featured: false,
+    country: "Rwanda",
     category: "East African Discoveries",
     title: "Canopy Trails of the Albertine Rift",
     excerpt: "A concise placeholder teaser for hidden rainforests and mountain landscapes.",
@@ -154,6 +153,7 @@ window.SAFARI_JOURNAL_ARTICLES = [
     id: "placeholder-story-07",
     slug: "destinations-savannah-placeholder",
     featured: false,
+    country: "Rwanda",
     category: "Destinations",
     title: "Wetland Lakes & Plains of Akagera",
     excerpt: "A short placeholder note covering savannah plains and quiet lakeside wildlife.",
@@ -171,6 +171,7 @@ window.SAFARI_JOURNAL_ARTICLES = [
     id: "placeholder-story-08",
     slug: "safari-waterways-placeholder",
     featured: false,
+    country: "Uganda",
     category: "Safari Experiences",
     title: "Afternoon Boat Cruises Along the Channel",
     excerpt: "A brief placeholder summary for river safaris and shoreline wildlife photography.",

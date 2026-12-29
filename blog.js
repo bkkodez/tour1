@@ -1,7 +1,7 @@
 /**
  * ROOTS EAST AFRICA ADVENTURES — AFRICAN SAFARI JOURNAL SCRIPT
- * Handles blog search, category filters, Load More pagination,
- * newsletter preparation state, and individual article template hydration.
+ * Handles blog search (titles & descriptions), Uganda/Rwanda country filter,
+ * Load More pagination, and individual article template hydration.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ? `srcset="${escapeHtml(article.featuredSrcset)}" sizes="(max-width: 768px) 92vw, (max-width: 1080px) 46vw, 380px"`
       : '';
     return `
-      <article class="blog-card" data-category="${escapeHtml(article.category)}">
+      <article class="blog-card" data-country="${escapeHtml(article.country)}">
         <a href="${escapeHtml(article.url)}" class="blog-card-media-link" aria-label="${escapeHtml(article.title)}">
           <img
             src="${escapeHtml(article.featuredImage)}"
@@ -37,11 +37,6 @@ document.addEventListener('DOMContentLoaded', () => {
           >
         </a>
         <div class="blog-card-body">
-          <div class="blog-card-meta">
-            <span class="meta-cat">${escapeHtml(article.category)}</span>
-            <span aria-hidden="true">&middot;</span>
-            <span>${escapeHtml(article.readingTime)}</span>
-          </div>
           <h3 class="blog-card-title">
             <a href="${escapeHtml(article.url)}">${escapeHtml(article.title)}</a>
           </h3>
@@ -64,36 +59,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const featuredContainer = document.getElementById('featured-story-container');
     const searchInput = document.getElementById('blog-search-input');
     const searchClearBtn = document.getElementById('blog-search-clear');
-    const categoryButtons = document.querySelectorAll('.blog-category-btn');
+    const countrySelect = document.getElementById('blog-country-filter');
     const noResultsBox = document.getElementById('blog-no-results');
     const resetFiltersBtn = document.getElementById('blog-reset-btn');
     const paginationWrap = document.getElementById('blog-pagination-wrap');
     const loadMoreBtn = document.getElementById('blog-load-more-btn');
 
     const PAGE_SIZE = 6;
-    let activeCategory = 'All Stories';
+    let activeCountry = 'All Countries';
     let searchQuery = '';
     let visibleLimit = PAGE_SIZE;
 
     const featuredStory = articles.find(a => a.featured) || articles[0];
 
     const urlParams = new URLSearchParams(window.location.search);
-    const paramCategory = urlParams.get('category');
-    if (paramCategory) {
-      const matchingBtn = Array.from(categoryButtons).find(
-        btn => btn.getAttribute('data-category') === paramCategory
-      );
-      if (matchingBtn) {
-        activeCategory = paramCategory;
-        categoryButtons.forEach(btn => {
-          const isMatch = btn === matchingBtn;
-          btn.classList.toggle('is-active', isMatch);
-          btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
-        });
+    const paramCountry = urlParams.get('country');
+    if (paramCountry && countrySelect) {
+      const hasOption = Array.from(countrySelect.options).some(opt => opt.value === paramCountry);
+      if (hasOption) {
+        activeCountry = paramCountry;
+        countrySelect.value = paramCountry;
       }
     }
 
-    // Simplified Featured Story: prominent image, title, brief description, Read Story link
     function renderFeaturedStory() {
       if (!featuredContainer || !featuredStory) return;
       const srcsetAttr = featuredStory.featuredSrcset
@@ -131,18 +119,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function getFilteredArticles() {
       const normalizedQuery = searchQuery.trim().toLowerCase();
-      const isDefaultUnfiltered = activeCategory === 'All Stories' && !normalizedQuery;
+      const isDefaultUnfiltered = activeCountry === 'All Countries' && !normalizedQuery;
 
       return articles.filter(article => {
         if (isDefaultUnfiltered && featuredStory && article.id === featuredStory.id) {
           return false;
         }
-        const categoryMatch =
-          activeCategory === 'All Stories' || article.category === activeCategory;
-        if (!categoryMatch) return false;
+
+        const articleCountry = String(article.country || '').trim();
+        const countryMatch =
+          activeCountry === 'All Countries' ||
+          articleCountry.toLowerCase() === activeCountry.toLowerCase();
+        if (!countryMatch) return false;
 
         if (!normalizedQuery) return true;
-        const searchable = `${article.title} ${article.category} ${article.excerpt} ${article.featuredAlt}`.toLowerCase();
+        // Search article titles and short descriptions
+        const searchable = `${article.title || ''} ${article.excerpt || ''}`.toLowerCase();
         return normalizedQuery.split(/\s+/).every(term => searchable.includes(term));
       });
     }
@@ -172,20 +164,13 @@ document.addEventListener('DOMContentLoaded', () => {
     renderFeaturedStory();
     renderGrid();
 
-    categoryButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeCategory = btn.getAttribute('data-category') || 'All Stories';
+    if (countrySelect) {
+      countrySelect.addEventListener('change', () => {
+        activeCountry = countrySelect.value || 'All Countries';
         visibleLimit = PAGE_SIZE;
-
-        categoryButtons.forEach(other => {
-          const isCurrent = other === btn;
-          other.classList.toggle('is-active', isCurrent);
-          other.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
-        });
-
         renderGrid();
       });
-    });
+    }
 
     if (searchInput) {
       searchInput.addEventListener('input', () => {
@@ -221,16 +206,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (resetFiltersBtn) {
       resetFiltersBtn.addEventListener('click', () => {
-        activeCategory = 'All Stories';
+        activeCountry = 'All Countries';
         searchQuery = '';
         visibleLimit = PAGE_SIZE;
         if (searchInput) searchInput.value = '';
         if (searchClearBtn) searchClearBtn.classList.remove('is-visible');
-        categoryButtons.forEach(btn => {
-          const isAll = btn.getAttribute('data-category') === 'All Stories';
-          btn.classList.toggle('is-active', isAll);
-          btn.setAttribute('aria-pressed', isAll ? 'true' : 'false');
-        });
+        if (countrySelect) countrySelect.value = 'All Countries';
         renderGrid();
       });
     }
@@ -244,41 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 2. NEWSLETTER FORM (PREPARED FOR FUTURE EMAIL-SERVICE INTEGRATION)
-  // =========================================================================
-  const newsletterForm = document.getElementById('blog-newsletter-form');
-  if (newsletterForm) {
-    const emailInput = document.getElementById('newsletter-email');
-    const statusBox = document.getElementById('newsletter-status-message');
-
-    newsletterForm.addEventListener('submit', e => {
-      const configuredAction = (newsletterForm.getAttribute('action') || '').trim();
-      const emailVal = emailInput ? emailInput.value.trim() : '';
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-      if (!emailRegex.test(emailVal)) {
-        e.preventDefault();
-        if (statusBox) {
-          statusBox.innerHTML = 'Please enter a valid email address.';
-          statusBox.classList.add('is-visible');
-        }
-        if (emailInput) emailInput.focus();
-        return;
-      }
-
-      if (!configuredAction || configuredAction === '#') {
-        e.preventDefault();
-        if (statusBox) {
-          statusBox.innerHTML =
-            'Newsletter sign-up is ready to connect to your email provider. Meanwhile, please reach us via our <a href="contact.html">Contact page</a>.';
-          statusBox.classList.add('is-visible');
-        }
-      }
-    });
-  }
-
-  // =========================================================================
-  // 3. INDIVIDUAL ARTICLE PAGE TEMPLATE HYDRATION (blog-post.html)
+  // 2. INDIVIDUAL ARTICLE PAGE TEMPLATE HYDRATION (blog-post.html)
   // =========================================================================
   const articlePageRoot = document.getElementById('article-page-root');
   if (articlePageRoot) {
@@ -293,8 +240,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (currentArticle && matchedArticle) {
       document.title = `${currentArticle.title} | The African Safari Journal`;
 
-      const catBadge = document.getElementById('article-category-badge');
-      const crumbCat = document.getElementById('article-crumb-category');
+      const crumbCountry = document.getElementById('article-crumb-country');
       const crumbTitle = document.getElementById('article-crumb-title');
       const postTitle = document.getElementById('article-post-title');
       const leadSummary = document.getElementById('article-lead-summary');
@@ -303,10 +249,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const heroImg = document.getElementById('article-hero-img');
       const heroCaption = document.getElementById('article-hero-caption');
 
-      if (catBadge) catBadge.textContent = currentArticle.category;
-      if (crumbCat) {
-        crumbCat.textContent = currentArticle.category;
-        crumbCat.href = `blog.html?category=${encodeURIComponent(currentArticle.category)}`;
+      if (crumbCountry) {
+        crumbCountry.textContent = currentArticle.country || 'Uganda';
+        crumbCountry.href = currentArticle.country
+          ? `blog.html?country=${encodeURIComponent(currentArticle.country)}`
+          : 'blog.html';
       }
       if (crumbTitle) crumbTitle.textContent = currentArticle.title;
       if (postTitle) postTitle.textContent = currentArticle.title;
@@ -327,8 +274,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (currentArticle.featuredHeight) heroImg.height = currentArticle.featuredHeight;
       }
       if (heroCaption) {
-        heroCaption.textContent =
-          `Photograph placeholder: ${currentArticle.featuredAlt || 'East African safari landscape'} — add your photo caption here.`;
+        heroCaption.textContent = currentArticle.featuredAlt || 'East African safari landscape';
       }
 
       const ldEl = document.getElementById('article-structured-data');
@@ -338,7 +284,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ldData.headline = currentArticle.title;
           ldData.description = currentArticle.excerpt;
           ldData.datePublished = currentArticle.date;
-          ldData.articleSection = currentArticle.category;
+          ldData.articleSection = currentArticle.country || currentArticle.category;
           ldEl.textContent = JSON.stringify(ldData, null, 2);
         } catch (err) {
           // Ignore malformed template JSON if edited manually
@@ -349,13 +295,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const relatedGrid = document.getElementById('article-related-grid');
     if (relatedGrid && articles.length > 0) {
       const others = articles.filter(a => !currentArticle || a.slug !== currentArticle.slug);
-      const sameCategory = currentArticle
-        ? others.filter(a => a.category === currentArticle.category)
+      const sameCountry = currentArticle && currentArticle.country
+        ? others.filter(a => a.country === currentArticle.country)
         : [];
-      const differentCategory = currentArticle
-        ? others.filter(a => a.category !== currentArticle.category)
+      const differentCountry = currentArticle && currentArticle.country
+        ? others.filter(a => a.country !== currentArticle.country)
         : others;
-      const relatedList = [...sameCategory, ...differentCategory].slice(0, 3);
+      const relatedList = [...sameCountry, ...differentCountry].slice(0, 3);
       relatedGrid.innerHTML = relatedList.map(buildArticleCardHTML).join('');
     }
 
