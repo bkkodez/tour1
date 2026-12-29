@@ -1,8 +1,7 @@
 /**
  * ROOTS EAST AFRICA ADVENTURES — AFRICAN SAFARI JOURNAL SCRIPT
- * Handles blog listing search, category filters, Load More pagination,
- * newsletter preparation state, deep-link category/story support, and
- * individual article template hydration & social sharing.
+ * Handles blog search, category filters, Load More pagination,
+ * newsletter preparation state, and individual article template hydration.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -10,7 +9,6 @@ document.addEventListener('DOMContentLoaded', () => {
     ? window.SAFARI_JOURNAL_ARTICLES
     : [];
 
-  // Safely escape HTML when rendering dynamic strings
   function escapeHtml(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
@@ -39,24 +37,16 @@ document.addEventListener('DOMContentLoaded', () => {
           >
         </a>
         <div class="blog-card-body">
-          <div class="blog-card-top">
-            <span class="journal-category-badge">${escapeHtml(article.category)}</span>
+          <div class="blog-card-meta">
+            <span class="meta-cat">${escapeHtml(article.category)}</span>
+            <span aria-hidden="true">&middot;</span>
+            <span>${escapeHtml(article.readingTime)}</span>
           </div>
           <h3 class="blog-card-title">
             <a href="${escapeHtml(article.url)}">${escapeHtml(article.title)}</a>
           </h3>
           <p class="blog-card-excerpt">${escapeHtml(article.excerpt)}</p>
           <div class="blog-card-footer">
-            <div class="journal-meta-row">
-              <span class="journal-meta-item">
-                <i class="fa-regular fa-calendar" aria-hidden="true"></i>
-                <time datetime="${escapeHtml(article.date)}">${escapeHtml(article.dateDisplay)}</time>
-              </span>
-              <span class="journal-meta-item">
-                <i class="fa-regular fa-clock" aria-hidden="true"></i>
-                <span>${escapeHtml(article.readingTime)}</span>
-              </span>
-            </div>
             <a href="${escapeHtml(article.url)}" class="blog-card-read-link">
               Read Article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
@@ -75,12 +65,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.getElementById('blog-search-input');
     const searchClearBtn = document.getElementById('blog-search-clear');
     const categoryButtons = document.querySelectorAll('.blog-category-btn');
-    const resultsStatus = document.getElementById('blog-results-status');
     const noResultsBox = document.getElementById('blog-no-results');
     const resetFiltersBtn = document.getElementById('blog-reset-btn');
     const paginationWrap = document.getElementById('blog-pagination-wrap');
-    const paginationCount = document.getElementById('blog-pagination-count');
-    const progressFill = document.getElementById('blog-progress-fill');
     const loadMoreBtn = document.getElementById('blog-load-more-btn');
 
     const PAGE_SIZE = 6;
@@ -90,7 +77,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const featuredStory = articles.find(a => a.featured) || articles[0];
 
-    // Check URL query parameter for deep-linked category filter (?category=...)
     const urlParams = new URLSearchParams(window.location.search);
     const paramCategory = urlParams.get('category');
     if (paramCategory) {
@@ -107,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Render Featured Story card from data registry
+    // Simplified Featured Story: prominent image, title, brief description, Read Story link
     function renderFeaturedStory() {
       if (!featuredContainer || !featuredStory) return;
       const srcsetAttr = featuredStory.featuredSrcset
@@ -126,26 +112,12 @@ document.addEventListener('DOMContentLoaded', () => {
               loading="eager"
               decoding="async"
             >
-            <span class="featured-story-tag">Featured Story</span>
           </div>
           <div class="featured-story-body">
-            <div>
-              <span class="journal-category-badge">${escapeHtml(featuredStory.category)}</span>
-            </div>
             <h2 class="featured-story-title">
               <a href="${escapeHtml(featuredStory.url)}">${escapeHtml(featuredStory.title)}</a>
             </h2>
             <p class="featured-story-excerpt">${escapeHtml(featuredStory.excerpt)}</p>
-            <div class="journal-meta-row">
-              <span class="journal-meta-item">
-                <i class="fa-regular fa-calendar" aria-hidden="true"></i>
-                <time datetime="${escapeHtml(featuredStory.date)}">${escapeHtml(featuredStory.dateDisplay)}</time>
-              </span>
-              <span class="journal-meta-item">
-                <i class="fa-regular fa-clock" aria-hidden="true"></i>
-                <span>${escapeHtml(featuredStory.readingTime)}</span>
-              </span>
-            </div>
             <div class="featured-story-actions">
               <a href="${escapeHtml(featuredStory.url)}" class="btn-read-story">
                 <span>Read Story</span>
@@ -162,7 +134,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const isDefaultUnfiltered = activeCategory === 'All Stories' && !normalizedQuery;
 
       return articles.filter(article => {
-        // In default unfiltered view, Featured Story stays in the hero feature slot above
         if (isDefaultUnfiltered && featuredStory && article.id === featuredStory.id) {
           return false;
         }
@@ -181,15 +152,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const total = filtered.length;
       const toShow = filtered.slice(0, visibleLimit);
 
-      if (resultsStatus) {
-        if (total === 0) {
-          resultsStatus.textContent = 'No matching stories';
-        } else {
-          const suffix = total === 1 ? 'story' : 'stories';
-          resultsStatus.textContent = `${total} ${suffix} available`;
-        }
-      }
-
       if (total === 0) {
         blogGrid.innerHTML = '';
         if (noResultsBox) noResultsBox.style.display = 'block';
@@ -200,26 +162,16 @@ document.addEventListener('DOMContentLoaded', () => {
       if (noResultsBox) noResultsBox.style.display = 'none';
       blogGrid.innerHTML = toShow.map(buildArticleCardHTML).join('');
 
-      if (paginationWrap) {
-        paginationWrap.style.display = 'flex';
-        const shownCount = toShow.length;
-        if (paginationCount) {
-          paginationCount.textContent = `Showing ${shownCount} of ${total} ${total === 1 ? 'article' : 'articles'}`;
-        }
-        if (progressFill) {
-          const pct = Math.min(100, Math.round((shownCount / total) * 100));
-          progressFill.style.width = `${pct}%`;
-        }
-        if (loadMoreBtn) {
-          loadMoreBtn.style.display = shownCount < total ? 'inline-flex' : 'none';
-        }
+      if (paginationWrap && loadMoreBtn) {
+        const hasMore = toShow.length < total;
+        paginationWrap.style.display = hasMore ? 'flex' : 'none';
+        loadMoreBtn.style.display = hasMore ? 'inline-flex' : 'none';
       }
     }
 
     renderFeaturedStory();
     renderGrid();
 
-    // Category filter click listeners
     categoryButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         activeCategory = btn.getAttribute('data-category') || 'All Stories';
@@ -235,7 +187,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Live search listeners
     if (searchInput) {
       searchInput.addEventListener('input', () => {
         searchQuery = searchInput.value;
@@ -315,12 +266,11 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // If no external email provider endpoint is wired yet, do not fake a subscription.
       if (!configuredAction || configuredAction === '#') {
         e.preventDefault();
         if (statusBox) {
           statusBox.innerHTML =
-            'Newsletter sign-up is ready to connect to your email provider. In the meantime, you can reach our team directly on the <a href="contact.html">Contact page</a>.';
+            'Newsletter sign-up is ready to connect to your email provider. Meanwhile, please reach us via our <a href="contact.html">Contact page</a>.';
           statusBox.classList.add('is-visible');
         }
       }
@@ -378,10 +328,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (heroCaption) {
         heroCaption.textContent =
-          `Photograph placeholder: ${currentArticle.featuredAlt || 'East African safari landscape'} — replace with your own photo credit and caption.`;
+          `Photograph placeholder: ${currentArticle.featuredAlt || 'East African safari landscape'} — add your photo caption here.`;
       }
 
-      // Update JSON-LD structured data block dynamically if present
       const ldEl = document.getElementById('article-structured-data');
       if (ldEl) {
         try {
@@ -397,7 +346,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Related Articles Grid (up to 3 articles, prioritizing matching category)
     const relatedGrid = document.getElementById('article-related-grid');
     if (relatedGrid && articles.length > 0) {
       const others = articles.filter(a => !currentArticle || a.slug !== currentArticle.slug);
@@ -411,7 +359,6 @@ document.addEventListener('DOMContentLoaded', () => {
       relatedGrid.innerHTML = relatedList.map(buildArticleCardHTML).join('');
     }
 
-    // Social Sharing Buttons
     const shareTitle = document.getElementById('article-post-title')
       ? document.getElementById('article-post-title').textContent.trim()
       : document.title;
@@ -425,18 +372,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const shareEmail = document.getElementById('share-email');
     const shareCopy = document.getElementById('share-copy');
 
-    if (shareFb) {
-      shareFb.href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
-    }
-    if (shareX) {
-      shareX.href = `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`;
-    }
-    if (shareWa) {
-      shareWa.href = `https://wa.me/?text=${encodedTitle}%20${encodedUrl}`;
-    }
-    if (shareEmail) {
-      shareEmail.href = `mailto:?subject=${encodedTitle}&body=${encodedUrl}`;
-    }
+    if (shareFb) shareFb.href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+    if (shareX) shareX.href = `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`;
+    if (shareWa) shareWa.href = `https://wa.me/?text=${encodedTitle}%20${encodedUrl}`;
+    if (shareEmail) shareEmail.href = `mailto:?subject=${encodedTitle}&body=${encodedUrl}`;
 
     if (shareCopy) {
       shareCopy.addEventListener('click', () => {
@@ -460,9 +399,7 @@ document.addEventListener('DOMContentLoaded', () => {
           try {
             document.execCommand('copy');
             showCopied();
-          } catch (err) {
-            // Clipboard fallback unavailable
-          }
+          } catch (err) {}
           document.body.removeChild(tempInput);
         }
       });

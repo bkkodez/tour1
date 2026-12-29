@@ -3,7 +3,7 @@
  * ============================================================================
  * FUTURE ARTICLE MANAGEMENT GUIDE:
  * To add, edit, or remove articles on blog.html & blog-post.html:
- * 1. Add a new object inside `window.SAFARI_JOURNAL_ARTICLES` below.
+ * 1. Add or edit an entry inside `window.SAFARI_JOURNAL_ARTICLES` below.
  * 2. Keep `category` matching one of the official filter categories:
  *    - "Wildlife & Primates"
  *    - "Destinations"
@@ -11,13 +11,12 @@
  *    - "Culture & People"
  *    - "Travel Tips"
  *    - "East African Discoveries"
- * 3. Set `featured: true` on ONE article to display it in the Featured Story slot.
- * 4. For standalone SEO-friendly article URLs (recommended when publishing):
- *    - Duplicate `blog-post.html` and save it with an SEO filename
- *      (for example: "gorilla-trekking-bwindi-story.html").
- *    - Write your full article inside `<div class="article-prose">` in that file.
- *    - Update `url: "gorilla-trekking-bwindi-story.html"` on that article below.
- *    By default, placeholder entries open `blog-post.html?story=<slug>` for preview.
+ * 3. Set `featured: true` on ONE article to highlight it in the Featured Story slot.
+ * 4. Keep descriptions concise (one short sentence works best).
+ * 5. For standalone SEO-friendly URLs when publishing:
+ *    - Duplicate `blog-post.html` with an SEO filename.
+ *    - Add your full written article inside `<div class="article-prose">`.
+ *    - Point `url` below to that file.
  * ============================================================================
  */
 
@@ -37,8 +36,8 @@ window.SAFARI_JOURNAL_ARTICLES = [
     slug: "featured-story-placeholder",
     featured: true,
     category: "Wildlife & Primates",
-    title: "[Featured Story Title Placeholder] Encounters in East Africa's Rainforests",
-    excerpt: "Placeholder story summary — replace this text in blog-data.js with a short 1–2 sentence introduction to your featured East African wildlife or safari article.",
+    title: "Into East Africa's Mountain Rainforests",
+    excerpt: "Sample featured story introduction exploring Uganda and Rwanda's mist-covered gorilla habitats.",
     featuredImage: "images/gor.webp",
     featuredSrcset: "images/responsive/gor-480w.webp 480w, images/responsive/gor-960w.webp 960w, images/responsive/gor-1440w.webp 1440w, images/responsive/gor-1920w.webp 1920w",
     featuredAlt: "Mountain gorilla in lush East African rainforest foliage",
@@ -54,8 +53,8 @@ window.SAFARI_JOURNAL_ARTICLES = [
     slug: "wildlife-primates-placeholder",
     featured: false,
     category: "Wildlife & Primates",
-    title: "[Article Title Placeholder] Chimpanzee Trails & Forest Canopy Notes",
-    excerpt: "Placeholder description — summarise your upcoming primate tracking or conservation field story here when preparing your article for publication.",
+    title: "Chimpanzee Trails & Forest Canopy Notes",
+    excerpt: "A brief placeholder summary for your upcoming primate tracking feature.",
     featuredImage: "images/gp.webp",
     featuredSrcset: "images/responsive/gp-480w.webp 480w, images/responsive/gp-960w.webp 960w, images/responsive/gp-1440w.webp 1440w, images/responsive/gp-1920w.webp 1920w",
     featuredAlt: "East African primate habitat and misty green mountain slopes",
@@ -71,8 +70,8 @@ window.SAFARI_JOURNAL_ARTICLES = [
     slug: "destinations-placeholder",
     featured: false,
     category: "Destinations",
-    title: "[Article Title Placeholder] Lakes, Volcanoes & Scenic Ridges of East Africa",
-    excerpt: "Placeholder description — highlight the destination geography, national parks, or regional routes featured in this destination guide.",
+    title: "Lakes & Rolling Hills of East Africa",
+    excerpt: "A short placeholder overview for a regional lakes and highland destination guide.",
     featuredImage: "images/lake kivu.webp",
     featuredSrcset: "images/responsive/lake_kivu-480w.webp 480w, images/responsive/lake_kivu-960w.webp 960w, images/lake%20kivu.webp 1257w",
     featuredAlt: "Tranquil East African lakeshore surrounded by rolling green hills",
@@ -88,8 +87,8 @@ window.SAFARI_JOURNAL_ARTICLES = [
     slug: "safari-experiences-placeholder",
     featured: false,
     category: "Safari Experiences",
-    title: "[Article Title Placeholder] Dawn Game Drives Across the Open Savannah",
-    excerpt: "Placeholder description — describe the safari activity, boat cruise, walking trail, or wilderness moment covered in this story.",
+    title: "Dawn Game Drives Across the Savannah",
+    excerpt: "A short placeholder summary introducing classic East African wildlife drives.",
     featuredImage: "images/giraf2.webp",
     featuredSrcset: "images/responsive/giraf2-480w.webp 480w, images/responsive/giraf2-960w.webp 960w, images/responsive/giraf2-1440w.webp 1440w, images/responsive/giraf2-1920w.webp 1920w",
     featuredAlt: "Giraffes roaming across golden savannah plains in East Africa",
@@ -105,8 +104,8 @@ window.SAFARI_JOURNAL_ARTICLES = [
     slug: "culture-people-placeholder",
     featured: false,
     category: "Culture & People",
-    title: "[Article Title Placeholder] Stories of Heritage, Craft & Local Hospitality",
-    excerpt: "Placeholder description — introduce local community traditions, artisan encounters, and cultural perspectives shared along the journey.",
+    title: "Heritage, Craft & Local Hospitality",
+    excerpt: "A brief placeholder note highlighting community traditions and cultural encounters.",
     featuredImage: "imagi/bos.webp",
     featuredSrcset: "imagi/responsive/bos-480w.webp 480w, imagi/responsive/bos-960w.webp 960w, imagi/responsive/bos-1440w.webp 1440w, imagi/responsive/bos-1920w.webp 1920w",
     featuredAlt: "Local guide welcoming travelers in traditional East African cultural attire",
@@ -122,8 +121,8 @@ window.SAFARI_JOURNAL_ARTICLES = [
     slug: "travel-tips-placeholder",
     featured: false,
     category: "Travel Tips",
-    title: "[Article Title Placeholder] Planning & Seasonal Preparation for Travellers",
-    excerpt: "Placeholder description — share practical packing advice, permit timing, health notes, and travel logistics for visitors from Europe, the UK, and USA.",
+    title: "Seasonal Packing & Trail Preparation",
+    excerpt: "A short placeholder overview for practical safari planning and packing tips.",
     featuredImage: "images/gorila.webp",
     featuredSrcset: "images/responsive/gorila-480w.webp 480w, images/responsive/gorila-960w.webp 960w, images/responsive/gorila-1440w.webp 1440w, images/responsive/gorila-1920w.webp 1920w",
     featuredAlt: "Gorilla trekking trail through dense East African forest canopy",
@@ -139,8 +138,8 @@ window.SAFARI_JOURNAL_ARTICLES = [
     slug: "east-african-discoveries-placeholder",
     featured: false,
     category: "East African Discoveries",
-    title: "[Article Title Placeholder] Hidden Trails & Ancient Rainforests of the Albertine Rift",
-    excerpt: "Placeholder description — feature lesser-known landscapes, biodiversity notes, and hidden gems across Uganda and Rwanda.",
+    title: "Canopy Trails of the Albertine Rift",
+    excerpt: "A concise placeholder teaser for hidden rainforests and mountain landscapes.",
     featuredImage: "images/nyungwehero.webp",
     featuredSrcset: "images/responsive/nyungwehero-480w.webp 480w, images/responsive/nyungwehero-960w.webp 960w, images/nyungwehero.webp 1286w",
     featuredAlt: "Canopy walkway suspended high above lush East African mountain forest",
@@ -156,8 +155,8 @@ window.SAFARI_JOURNAL_ARTICLES = [
     slug: "destinations-savannah-placeholder",
     featured: false,
     category: "Destinations",
-    title: "[Article Title Placeholder] Wetland Channels & Birdlife Beyond the Savannah",
-    excerpt: "Placeholder description — spotlight East African wetland reserves, crater lakes, and cross-border wildlife sanctuaries.",
+    title: "Wetland Lakes & Plains of Akagera",
+    excerpt: "A short placeholder note covering savannah plains and quiet lakeside wildlife.",
     featuredImage: "images/Akageranp.webp",
     featuredSrcset: "images/responsive/Akageranp-480w.webp 480w, images/responsive/Akageranp-960w.webp 960w, images/Akageranp.webp 1258w",
     featuredAlt: "Scenic savannah hills and lakes of Akagera National Park",
@@ -173,8 +172,8 @@ window.SAFARI_JOURNAL_ARTICLES = [
     slug: "safari-waterways-placeholder",
     featured: false,
     category: "Safari Experiences",
-    title: "[Article Title Placeholder] Afternoon Boat Cruises & Wildlife Along the Shore",
-    excerpt: "Placeholder description — highlight river cruises, hippo channels, and sunset photographic excursions for upcoming stories.",
+    title: "Afternoon Boat Cruises Along the Channel",
+    excerpt: "A brief placeholder summary for river safaris and shoreline wildlife photography.",
     featuredImage: "images/kob.webp",
     featuredSrcset: "images/responsive/kob-480w.webp 480w, images/responsive/kob-960w.webp 960w, images/responsive/kob-1440w.webp 1440w, images/responsive/kob-1920w.webp 1920w",
     featuredAlt: "Ugandan kob antelope standing alert in golden savannah grass",
