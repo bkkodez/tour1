@@ -3317,24 +3317,24 @@ a.whatsapp-float {
   .home-hero-area  { height: clamp(440px, 60vh, 560px); }
   .main-heading    { font-size: 3.25rem; }
   .section-heading { font-size: 2.4rem; }
-  .main-navbar-bar { padding: 0.8rem 4%; }
-  .site-header.scrolled .main-navbar-bar { padding: 0.65rem 4%; }
-  .site-logo, .brand-logo { height: 65px; }
+  .main-navbar-bar { padding: 0.8rem 3%; }
+  .site-header.scrolled .main-navbar-bar { padding: 0.65rem 3%; }
+  .site-logo, .brand-logo { height: 60px; }
   .site-header.scrolled .site-logo,
-  .site-header.scrolled .brand-logo { height: 58px; }
+  .site-header.scrolled .brand-logo { height: 54px; }
   .header-logo-container {
     min-width: auto;
-    padding-right: 0.85rem;
+    padding-right: 0.6rem;
   }
   .navigation-menu {
-    margin-right: 0.8rem;
+    margin-right: 0.55rem;
   }
-  .nav-links-list  { gap: 0.2rem; }
-  .nav-link        { font-size: 0.78rem; letter-spacing: 0.3px; padding: 0.35rem 0.45rem; }
-  .nav-item-dropdown > .nav-link { padding: 0.35rem 0.12rem 0.35rem 0.45rem; }
-  .nav-dropdown-toggle { padding: 0.35rem 0.4rem 0.35rem 0.12rem; }
-  .header-actions  { gap: 0.6rem; }
-  .nav-inquire-btn { padding: 0.45rem 0.85rem; font-size: 0.78rem; }
+  .nav-links-list  { gap: 0.12rem; }
+  .nav-link        { font-size: 0.72rem; letter-spacing: 0.2px; padding: 0.32rem 0.34rem; }
+  .nav-item-dropdown > .nav-link { padding: 0.32rem 0.1rem 0.32rem 0.34rem; }
+  .nav-dropdown-toggle { padding: 0.32rem 0.32rem 0.32rem 0.1rem; }
+  .header-actions  { gap: 0.5rem; }
+  .nav-inquire-btn { padding: 0.42rem 0.72rem; font-size: 0.74rem; white-space: nowrap; }
 }
 
 @media (max-width: 768px) {
